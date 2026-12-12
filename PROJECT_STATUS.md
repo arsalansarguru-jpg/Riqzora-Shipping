@@ -6,7 +6,7 @@
 - **Stage 4–6 (Homepage Editorial & Scroll-Choreographed Architecture):**
   - Pinned right-edge vertical CTA tab (`EdgeQuoteTab.tsx`).
   - Scene 1 (`HeroSection.tsx`): Full-bleed top-down aerial container vessel hero with centered Sora typography, dual CTAs, and scroll parallax (`prefers-reduced-motion` compliant).
-  - Scene 2 (`ServicesSection.tsx`): 45/55 asymmetric split screen powered by GSAP `ScrollTrigger` pairing all 9 service categories with a sticky precision-vector reach-stacker & multimodal transit illustration in `#091827`, `#17334A`, `#C7A66B`, and `#F4F5F6`.
+  - Scene 2 (`ServicesSection.tsx`): 45/55 asymmetric split screen pairing all 9 service categories with a sticky full-bleed photorealistic capability stage (`next/image` cross-fade + top glass HUD header + bottom editorial overlay).
   - Scene 3 (`AerialInterludes.tsx`): Top-down aerial container terminal & cargo aircraft interludes with scroll-zoom parallax.
   - Scene 4 (`ProcessSection.tsx`): 40/60 asymmetric split screen (`CLARITY AT EVERY MILESTONE`) with enquiry-based `REQUEST SHIPMENT UPDATE` CTA and 4 partner-coordination milestone panels.
   - Scene 5 (`GlobalSection.tsx`): 40/60 asymmetric split screen pairing UAE, India, and International Markets tabs with `globe-horizon.jpg` (clearly labeled as illustrative).
@@ -22,6 +22,6 @@
 
 ## Outstanding Dependencies & Missing Credentials
 1. **Supabase Credentials:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` must be configured in `.env.local` and Vercel. Run `supabase/migrations/0001_create_enquiries.sql`.
-2. **Email Provider Credentials:** `RESEND_API_KEY` and verified `EMAIL_FROM` domain required for live email delivery to `info@riqzorashipping.com`.
+1. **Email Provider Credentials:** `RESEND_API_KEY` and verified `EMAIL_FROM` domain required for live email delivery to `info@riqzorashipping.com`.
 3. **Official Phone / WhatsApp Number:** Intentionally omitted until supplied by the client.
 4. **Custom Domain DNS:** Connect `riqzorashipping.com` and `www.riqzorashipping.com` in Vercel.

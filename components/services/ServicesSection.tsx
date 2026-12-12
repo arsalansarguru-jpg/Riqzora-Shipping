@@ -1,59 +1,32 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { SERVICES } from "@/lib/data/services";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
-gsap.registerPlugin(ScrollTrigger);
+const SERVICE_PREVIEW_IMAGES: Record<string, string> = {
+  "sea-freight": "/images/hero-vessel.jpg",
+  "freight-forwarding": "/images/port-environment.jpg",
+  "air-freight": "/images/air-freight.jpg",
+  "import-export": "/images/globe-network.jpg",
+  "ship-chartering": "/images/ocean-horizon.jpg",
+  "container-shipping": "/images/port-environment.jpg",
+  "customs-clearance": "/images/port-environment.jpg",
+  warehousing: "/images/warehousing.jpg",
+  "project-cargo": "/images/project-cargo.jpg",
+};
 
 export function ServicesSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const svgRef = useRef<SVGSVGElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const reducedMotion = useReducedMotion();
 
   const activeService = SERVICES[activeIndex] ?? SERVICES[0];
 
-  // Scroll-scrubbed reach-stacker / multimodal transit choreography
-  useEffect(() => {
-    if (reducedMotion || !sectionRef.current || !svgRef.current) return;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 65%",
-          end: "bottom 40%",
-          scrub: 0.8,
-        },
-      });
-
-      tl.to(".svg-boom-arm", { rotation: -12, transformOrigin: "82% 72%", ease: "none" }, 0)
-        .to(".svg-lifted-container", { y: -28, x: -18, ease: "none" }, 0)
-        .to(".svg-transit-vessel", { x: 42, ease: "none" }, 0)
-        .to(".svg-air-corridor", { strokeDashoffset: 0, ease: "none" }, 0);
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
-  // Smooth highlight shift when activeIndex changes via hover or click
-  useEffect(() => {
-    if (reducedMotion || !svgRef.current) return;
-    gsap.to(".svg-active-beacon", {
-      cx: 120 + (activeIndex % 5) * 85,
-      duration: 0.45,
-      ease: "power2.out",
-    });
-  }, [activeIndex, reducedMotion]);
-
   return (
     <section
-      ref={sectionRef}
       id="services"
       className="relative overflow-x-clip border-t border-[#C7A66B]/20 bg-[#0b1c2d] py-24 sm:py-32"
     >
@@ -96,7 +69,7 @@ export function ServicesSection() {
                     type="button"
                     onClick={() => setActiveIndex(idx)}
                     aria-expanded={isActive}
-                    className="flex w-full items-start gap-4 px-4 py-5 text-left"
+                    className="flex w-full items-start gap-4 px-4 py-4 text-left"
                   >
                     <span
                       className={`mt-1 font-heading text-xs font-semibold tracking-widest ${
@@ -152,163 +125,61 @@ export function ServicesSection() {
             })}
           </div>
 
-          {/* Right Pane (55%): Sticky Precision Vector Multimodal & Reach-Stacker Stage */}
+          {/* Right Pane (55%): Sticky Full-Bleed Photorealistic Stage */}
           <div className="lg:sticky lg:top-8">
-            <div className="glass-surface-elevated relative overflow-hidden rounded-3xl p-6 sm:p-8">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C7A66B]">
+            <div className="relative min-h-[480px] w-full overflow-hidden rounded-3xl border border-white/15 bg-[#091827] shadow-[0_24px_60px_rgba(3,10,18,0.65)] sm:min-h-[560px]">
+              {/* Cross-Fading Service Photography */}
+              {SERVICES.map((service, idx) => {
+                const isCurrent = idx === activeIndex;
+                const imgSrc =
+                  SERVICE_PREVIEW_IMAGES[service.slug] ?? service.image;
+
+                return (
+                  <Image
+                    key={service.slug}
+                    src={imgSrc}
+                    alt={`${service.title} — Riqzora Shipping`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    className={`object-cover transition-all duration-500 ease-out ${
+                      isCurrent
+                        ? "scale-100 opacity-100"
+                        : reducedMotion
+                          ? "opacity-0"
+                          : "scale-105 opacity-0"
+                    }`}
+                  />
+                );
+              })}
+
+              {/* Smooth Directional Gradient Vignette */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091827] via-[#091827]/60 to-[#091827]/20"
+              />
+
+              {/* Top Glass HUD Header */}
+              <div className="relative z-10 flex items-center justify-between border-b border-white/10 bg-[#091827]/45 px-6 py-4 backdrop-blur-md sm:px-8">
+                <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#C7A66B]">
                   Capability {String(activeIndex + 1).padStart(2, "0")} / 09
                 </span>
-                <span className="text-[11px] uppercase tracking-[0.16em] text-[#F4F5F6]/65">
+                <span className="text-[11px] uppercase tracking-[0.16em] text-[#F4F5F6]/80">
                   Multimodal Coordination Stage
                 </span>
               </div>
 
-              {/* Precision Brand-Palette Vector Illustration */}
-              <div className="my-6">
-                <svg
-                  ref={svgRef}
-                  viewBox="0 0 640 360"
-                  className="h-auto w-full"
-                  role="img"
-                  aria-label="Precision multimodal container handling and transit schematic"
-                >
-                  {/* Background architectural grid */}
-                  <defs>
-                    <pattern
-                      id="riqzora-grid"
-                      width="32"
-                      height="32"
-                      patternUnits="userSpaceOnUse"
-                    >
-                      <path
-                        d="M 32 0 L 0 0 0 32"
-                        fill="none"
-                        stroke="#17334A"
-                        strokeWidth="0.8"
-                      />
-                    </pattern>
-                  </defs>
-                  <rect width="640" height="360" fill="url(#riqzora-grid)" opacity="0.65" />
-
-                  {/* Air Corridor Arc */}
-                  <path
-                    className="svg-air-corridor"
-                    d="M 50 110 Q 320 20 590 95"
-                    fill="none"
-                    stroke="#C7A66B"
-                    strokeWidth="1.5"
-                    strokeDasharray="6 6"
-                    strokeDashoffset="120"
-                    opacity="0.7"
-                  />
-
-                  {/* Horizon / Quay Line */}
-                  <line
-                    x1="24"
-                    y1="286"
-                    x2="616"
-                    y2="286"
-                    stroke="#C7A66B"
-                    strokeWidth="1.2"
-                    opacity="0.55"
-                  />
-
-                  {/* Stacked Container Bay */}
-                  <g>
-                    <rect x="64" y="244" width="76" height="40" fill="#17334A" stroke="#C7A66B" strokeWidth="1" />
-                    <rect x="146" y="244" width="76" height="40" fill="#091827" stroke="#F4F5F6" strokeOpacity="0.45" strokeWidth="1" />
-                    <rect x="64" y="198" width="76" height="40" fill="#091827" stroke="#C7A66B" strokeOpacity="0.7" strokeWidth="1" />
-                    <rect x="146" y="198" width="76" height="40" fill="#17334A" stroke="#F4F5F6" strokeOpacity="0.35" strokeWidth="1" />
-                  </g>
-
-                  {/* Lifted Container */}
-                  <g className="svg-lifted-container">
-                    <rect
-                      x="252"
-                      y="174"
-                      width="88"
-                      height="42"
-                      fill="#C7A66B"
-                      fillOpacity="0.18"
-                      stroke="#C7A66B"
-                      strokeWidth="1.6"
-                    />
-                    <line x1="274" y1="174" x2="274" y2="216" stroke="#C7A66B" strokeOpacity="0.45" />
-                    <line x1="296" y1="174" x2="296" y2="216" stroke="#C7A66B" strokeOpacity="0.45" />
-                    <line x1="318" y1="174" x2="318" y2="216" stroke="#C7A66B" strokeOpacity="0.45" />
-                    {/* Spreader cables */}
-                    <line x1="268" y1="150" x2="268" y2="174" stroke="#F4F5F6" strokeWidth="1.2" />
-                    <line x1="324" y1="150" x2="324" y2="174" stroke="#F4F5F6" strokeWidth="1.2" />
-                    <rect x="260" y="144" width="72" height="6" fill="#F4F5F6" />
-                  </g>
-
-                  {/* Reach-Stacker Chassis & Telescopic Boom */}
-                  <g>
-                    <g className="svg-boom-arm">
-                      <line
-                        x1="468"
-                        y1="242"
-                        x2="296"
-                        y2="146"
-                        stroke="#C7A66B"
-                        strokeWidth="6"
-                        strokeLinecap="round"
-                      />
-                      <line
-                        x1="468"
-                        y1="242"
-                        x2="296"
-                        y2="146"
-                        stroke="#F4F5F6"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                      />
-                    </g>
-                    {/* Chassis */}
-                    <rect x="424" y="236" width="96" height="34" rx="3" fill="#17334A" stroke="#F4F5F6" strokeOpacity="0.4" />
-                    {/* Operator Cab */}
-                    <rect x="438" y="208" width="34" height="28" rx="2" fill="#091827" stroke="#C7A66B" strokeWidth="1.2" />
-                    {/* Wheels */}
-                    <circle cx="446" cy="276" r="12" fill="#091827" stroke="#C7A66B" strokeWidth="2" />
-                    <circle cx="502" cy="276" r="12" fill="#091827" stroke="#C7A66B" strokeWidth="2" />
-                  </g>
-
-                  {/* Transit Vessel Silhouette */}
-                  <g className="svg-transit-vessel">
-                    <path
-                      d="M 410 318 L 570 318 L 592 302 L 424 302 Z"
-                      fill="#17334A"
-                      stroke="#C7A66B"
-                      strokeWidth="1.2"
-                    />
-                    <rect x="444" y="290" width="26" height="12" fill="#C7A66B" fillOpacity="0.8" />
-                    <rect x="474" y="290" width="26" height="12" fill="#F4F5F6" fillOpacity="0.7" />
-                    <rect x="520" y="282" width="18" height="20" fill="#F4F5F6" fillOpacity="0.9" />
-                  </g>
-
-                  {/* Active Service Beacon */}
-                  <circle
-                    className="svg-active-beacon"
-                    cx="120"
-                    cy="286"
-                    r="5"
-                    fill="#C7A66B"
-                  />
-                </svg>
-              </div>
-
-              <div className="border-t border-white/10 pt-5">
-                <h3 className="font-heading text-2xl font-semibold text-[#F4F5F6]">
+              {/* Bottom Editorial Overlay */}
+              <div className="absolute inset-x-0 bottom-0 z-10 p-6 sm:p-8">
+                <h3 className="font-heading text-2xl font-semibold text-[#F4F5F6] sm:text-3xl">
                   {activeService.title}
                 </h3>
-                <p className="mt-2 max-w-[56ch] text-sm leading-relaxed text-[#F4F5F6]/85">
+                <p className="mt-2.5 max-w-[56ch] text-sm leading-relaxed text-[#F4F5F6]/85">
                   {activeService.intro}
                 </p>
-                <div className="mt-5 flex flex-wrap gap-3">
+                <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href={`/${activeService.slug}`}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#C7A66B] px-5 py-2.5 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-[#091827] hover:bg-[#d9be8d]"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#C7A66B] px-5 py-3 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-[#091827] transition-colors hover:bg-[#d9be8d]"
                   >
                     Learn More
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -317,7 +188,7 @@ export function ServicesSection() {
                     href={`/request-a-quote?service=${encodeURIComponent(
                       activeService.title
                     )}`}
-                    className="glass-pill-interactive inline-flex items-center rounded-xl px-5 py-2.5 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-[#F4F5F6]"
+                    className="inline-flex items-center rounded-xl border border-white/20 bg-white/10 px-5 py-3 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-[#F4F5F6] backdrop-blur-md transition-colors hover:border-[#C7A66B]/60 hover:bg-white/15"
                   >
                     Request a Quote
                   </Link>
