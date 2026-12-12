@@ -4,6 +4,7 @@
 - **Stage 1 & 2 (Architecture & Design System):** Next.js 16 App Router, TypeScript strict mode, Tailwind CSS v4, Sora & Inter Google Fonts, and Riqzora brand palette (`#091827`, `#17334A`, `#C7A66B`, `#F4F5F6`, `#8793A0`).
 - **Stage 3 (Brand & Visual Assets):** Client-approved logos placed in `public/brand/` (`riqzora-primary.png`, `riqzora-luxury.png`, `riqzora-mono-light.png`, `riqzora-mono-dark.png`). Top-down aerial photography (`hero-aerial.jpg`, `terminal-aerial.jpg`, `aircraft-aerial.jpg`) and high-resolution editorial visuals (`hero-fallback.jpg`, `globe-horizon.jpg`, `port-environment.jpg`, `air-freight.jpg`, `warehousing.jpg`, `project-cargo.jpg`, `ocean-horizon.jpg`) stored in `public/images/` and documented in `public/images/MANIFEST.md`.
 - **Stage 4–6 (Homepage Editorial & Scroll-Choreographed Architecture):**
+  - Initial Load Preloader (`InitialPreloader.tsx`): 1.95s GSAP split-curtain reveal (`riqzora_intro_seen` sessionStorage flag, `SKIP` button, `prefers-reduced-motion` 200ms dissolve, non-blocking SSR DOM).
   - Pinned right-edge vertical CTA tab (`EdgeQuoteTab.tsx`).
   - Scene 1 (`HeroSection.tsx`): Full-bleed top-down aerial container vessel hero with centered Sora typography, dual CTAs, and scroll parallax (`prefers-reduced-motion` compliant).
   - Scene 2 (`ServicesSection.tsx`): 45/55 asymmetric split screen pairing all 9 service categories with a sticky full-bleed photorealistic capability stage (`next/image` cross-fade + top glass HUD header + bottom editorial overlay).
