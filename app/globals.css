@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --bg-navy: #091827;
+  --bg-ocean: #17334a;
+  --accent-gold: #c7a66b;
+  --accent-gold-soft: #d9be8d;
+  --text-mist: #f4f5f6;
+  --text-slate: #8793a0;
+  --border-subtle: rgba(199, 166, 107, 0.22);
+  --surface-card: rgba(23, 51, 74, 0.42);
+}
+
+@theme inline {
+  --color-navy: #091827;
+  --color-ocean: #17334a;
+  --color-gold: #c7a66b;
+  --color-gold-light: #d9be8d;
+  --color-mist: #f4f5f6;
+  --color-slate: #8793a0;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background-color: #091827;
+  color: #f4f5f6;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #091827;
+  color: #f4f5f6;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Custom restrained scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #091827;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #17334a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c7a66b;
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #c7a66b;
+  outline-offset: 3px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
