@@ -31,7 +31,7 @@ export default function IndustriesPage() {
             {INDUSTRIES.map((industry) => (
               <article
                 key={industry.id}
-                className="grid overflow-hidden rounded-sm border border-[#17334A] bg-[#0b1f31] md:grid-cols-12"
+                className="glass-surface-base grid overflow-hidden rounded-3xl md:grid-cols-12"
               >
                 <div className="relative min-h-[220px] md:col-span-4">
                   <Image

@@ -78,7 +78,7 @@ export function GlobalSection() {
         {/* 40 / 60 Asymmetric Split Screen */}
         <div className="grid gap-12 lg:grid-cols-10 lg:items-start">
           {/* Left Pane (40%): Quiet Value + Interactive Market Tabs */}
-          <div className="space-y-8 lg:col-span-4">
+          <div className="glass-surface-base space-y-7 rounded-3xl p-6 sm:p-8 lg:col-span-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C7A66B]">
                 Global Connectivity
@@ -107,12 +107,9 @@ export function GlobalSection() {
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
+                    data-active={isSelected}
                     onClick={() => setActiveId(market.id)}
-                    className={`flex items-center justify-between rounded-sm border px-4 py-3.5 text-left transition-colors ${
-                      isSelected
-                        ? "border-[#C7A66B] bg-[#17334A]/75 text-[#F4F5F6]"
-                        : "border-[#17334A] bg-[#0b1f31] text-[#8793A0] hover:border-[#C7A66B]/50 hover:text-[#F4F5F6]"
-                    }`}
+                    className="glass-pill-interactive flex items-center justify-between rounded-2xl px-4 py-3.5 text-left text-[#F4F5F6]"
                   >
                     <span className="font-heading text-sm font-semibold">
                       {market.label}
@@ -126,7 +123,7 @@ export function GlobalSection() {
             </div>
 
             {/* Active Market Detail */}
-            <div className="rounded-sm border border-[#C7A66B]/25 bg-[#17334A]/30 p-6">
+            <div className="rounded-2xl border border-white/10 bg-[#091827]/55 p-5">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#C7A66B]">
                 <Compass className="h-3.5 w-3.5" />
                 <span>{activeMarket.badge}</span>
@@ -162,8 +159,9 @@ export function GlobalSection() {
           </div>
 
           {/* Right Pane (60%): Sticky Orbital Night-Earth Visual */}
-          <div className="lg:sticky lg:top-28 lg:col-span-6">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-[#C7A66B]/25 bg-[#07131f]">
+          <div className="lg:sticky lg:top-8 lg:col-span-6">
+            <div className="glass-surface-elevated rounded-3xl p-2">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#07131f]">
               <div
                 className="absolute inset-0 transition-transform duration-700 ease-out will-change-transform"
                 style={{ transform: activeMarket.imageTransform }}
@@ -184,6 +182,7 @@ export function GlobalSection() {
                 <span className="text-[11px] text-[#F4F5F6]/70">
                   Partner-Coordinated Network
                 </span>
+              </div>
               </div>
             </div>
           </div>

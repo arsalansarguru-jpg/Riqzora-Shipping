@@ -37,21 +37,18 @@ export function IndustriesSection() {
         {/* 45 / 55 Asymmetric Split Screen (Value+Selection first on mobile) */}
         <div className="mt-14 grid gap-10 lg:grid-cols-[45fr_55fr] lg:items-start">
           {/* Left Pane (45%): Industry Selector & Focus Details */}
-          <div className="space-y-3">
+          <div className="glass-surface-base space-y-2.5 rounded-3xl p-4 sm:p-5">
             {INDUSTRIES.map((item, idx) => {
               const isSelected = idx === activeIndex;
               return (
                 <button
                   key={item.id}
                   type="button"
+                  data-active={isSelected}
                   onClick={() => setActiveIndex(idx)}
                   onMouseEnter={() => setActiveIndex(idx)}
                   aria-expanded={isSelected}
-                  className={`w-full rounded-sm border p-5 text-left transition-colors ${
-                    isSelected
-                      ? "border-[#C7A66B] bg-[#17334A]/45"
-                      : "border-[#17334A] bg-[#091827] hover:border-[#C7A66B]/45"
-                  }`}
+                  className="glass-pill-interactive w-full rounded-2xl p-5 text-left"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div>
@@ -91,8 +88,9 @@ export function IndustriesSection() {
           </div>
 
           {/* Right Pane (55%): Sticky High-Resolution Industry Visual */}
-          <div className="lg:sticky lg:top-28">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-[#C7A66B]/25 bg-[#091827] lg:aspect-[16/12]">
+          <div className="lg:sticky lg:top-8">
+            <div className="glass-surface-elevated rounded-3xl p-2">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#091827] lg:aspect-[16/12]">
               {INDUSTRIES.map((item, idx) => (
                 <Image
                   key={item.id}
@@ -119,12 +117,13 @@ export function IndustriesSection() {
                 <div className="mt-5">
                   <Link
                     href="/request-a-quote"
-                    className="inline-flex items-center gap-2 rounded-sm bg-[#C7A66B] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#091827] hover:bg-[#d9be8d]"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#C7A66B] px-5 py-2.5 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-[#091827] hover:bg-[#d9be8d]"
                   >
                     Coordinate a Shipment
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
+              </div>
               </div>
             </div>
           </div>

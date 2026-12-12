@@ -18,7 +18,7 @@ export function HeroSection() {
   return (
     <section
       aria-label="Riqzora Shipping Hero"
-      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#091827] pt-20"
+      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#091827] pt-24 lg:pt-12"
     >
       {/* Full-Bleed Top-Down Bird's-Eye Aerial Maritime Photography */}
       <div
@@ -48,37 +48,39 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#091827]/80 via-[#091827]/45 to-[#091827]"
       />
 
-      {/* Centered High-Impact Sora Display Typography */}
-      <div className="relative z-10 mx-auto w-full max-w-5xl px-4 py-24 text-center sm:px-6 lg:px-8">
-        <p className="inline-flex items-center gap-2 rounded-sm border border-[#C7A66B]/35 bg-[#091827]/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.24em] text-[#C7A66B] backdrop-blur-sm">
-          Dubai, United Arab Emirates &bull; International Trade
-        </p>
+      {/* Centered Floating Glass Editorial Container */}
+      <div className="relative z-10 mx-auto w-full max-w-4xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="glass-surface-elevated rounded-3xl p-8 text-center lg:p-12">
+          <p className="glass-pill-interactive inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#C7A66B]">
+            Dubai, United Arab Emirates &bull; International Trade
+          </p>
 
-        <h1 className="mt-7 font-heading text-4xl font-semibold leading-[1.06] tracking-tight text-[#F4F5F6] sm:text-6xl lg:text-7xl">
-          MOVING TRADE.
-          <br />
-          <span className="text-[#C7A66B]">CONNECTING MARKETS.</span>
-        </h1>
+          <h1 className="mt-7 font-heading text-4xl font-semibold leading-[1.06] tracking-tight text-[#F4F5F6] sm:text-5xl lg:text-6xl">
+            MOVING TRADE.
+            <br />
+            <span className="text-[#C7A66B]">CONNECTING MARKETS.</span>
+          </h1>
 
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#F4F5F6]/90 sm:text-lg">
-          Connecting businesses to global opportunities through coordinated
-          shipping, freight forwarding and logistics solutions.
-        </p>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#F4F5F6]/90 sm:text-lg">
+            Connecting businesses to global opportunities through coordinated
+            shipping, freight forwarding and logistics solutions.
+          </p>
 
-        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Link
-            href="/request-a-quote"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#C7A66B] px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] transition-colors hover:bg-[#d9be8d] sm:w-auto"
-          >
-            Request a Quote
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link
-            href="/services"
-            className="inline-flex w-full items-center justify-center rounded-sm border border-[#F4F5F6]/35 bg-[#091827]/65 px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#F4F5F6] backdrop-blur-sm transition-colors hover:border-[#C7A66B] hover:text-[#C7A66B] sm:w-auto"
-          >
-            Explore Our Services
-          </Link>
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Link
+              href="/request-a-quote"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#C7A66B] px-8 py-4 font-heading text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] transition-colors hover:bg-[#d9be8d] sm:w-auto"
+            >
+              Request a Quote
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/services"
+              className="glass-pill-interactive inline-flex w-full items-center justify-center rounded-xl px-8 py-4 font-heading text-xs font-semibold uppercase tracking-[0.16em] text-[#F4F5F6] sm:w-auto"
+            >
+              Explore Our Services
+            </Link>
+          </div>
         </div>
       </div>
 

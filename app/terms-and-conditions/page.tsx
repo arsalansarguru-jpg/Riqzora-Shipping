@@ -24,7 +24,8 @@ export default function TermsAndConditionsPage() {
         />
 
         <section className="py-16 sm:py-24">
-          <div className="mx-auto max-w-4xl space-y-8 px-4 text-sm leading-relaxed text-[#8793A0] sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <div className="glass-surface-base space-y-8 rounded-3xl p-8 text-sm leading-relaxed text-[#8793A0] sm:p-10">
             <div>
               <h2 className="font-heading text-xl font-semibold text-[#F4F5F6]">
                 1. Role &amp; Business Model
@@ -78,6 +79,7 @@ export default function TermsAndConditionsPage() {
                 .
               </p>
             </div>
+          </div>
           </div>
         </section>
       </main>

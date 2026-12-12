@@ -38,7 +38,7 @@ export function ProcessSection() {
         {/* 40 / 60 Asymmetric Split Screen */}
         <div className="grid gap-12 lg:grid-cols-10 lg:items-start">
           {/* Left Pane (40%): Bold Stacked Display Heading + Enquiry-Based CTA */}
-          <div className="lg:sticky lg:top-28 lg:col-span-4">
+          <div className="glass-surface-base rounded-3xl p-7 sm:p-9 lg:sticky lg:top-8 lg:col-span-4">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C7A66B]">
               Partner-Coordinated Execution
             </p>
@@ -59,7 +59,7 @@ export function ProcessSection() {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-sm bg-[#C7A66B] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] transition-colors hover:bg-[#d9be8d]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#C7A66B] px-6 py-3.5 font-heading text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] transition-colors hover:bg-[#d9be8d]"
               >
                 Request Shipment Update
                 <ArrowRight className="h-4 w-4" />
@@ -72,10 +72,10 @@ export function ProcessSection() {
             {MILESTONE_STAGES.map((stage) => (
               <article
                 key={stage.step}
-                className="rounded-sm border border-[#C7A66B]/25 bg-[#17334A]/30 p-7 transition-colors hover:border-[#C7A66B]/55 sm:p-8"
+                className="glass-surface-elevated rounded-3xl p-7 transition-transform duration-200 sm:p-8"
               >
                 <div className="flex items-start gap-5">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-[#C7A66B]/40 bg-[#091827] font-heading text-xs font-semibold tracking-wider text-[#C7A66B]">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C7A66B]/40 bg-[#091827]/75 font-heading text-xs font-semibold tracking-wider text-[#C7A66B]">
                     {stage.step}
                   </span>
                   <div>

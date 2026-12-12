@@ -79,7 +79,7 @@ export function ServicesSection() {
         {/* 45 / 55 Asymmetric Split Screen */}
         <div className="mt-14 grid gap-10 lg:grid-cols-[45fr_55fr] lg:items-start">
           {/* Left Pane (45%): Interactive Index of All 9 Services */}
-          <div className="divide-y divide-[#17334A] border-y border-[#17334A]">
+          <div className="glass-surface-base space-y-2 rounded-3xl p-4 sm:p-5">
             {SERVICES.map((service, idx) => {
               const isActive = idx === activeIndex;
               const num = String(idx + 1).padStart(2, "0");
@@ -87,11 +87,10 @@ export function ServicesSection() {
               return (
                 <div
                   key={service.slug}
+                  data-active={isActive}
                   onMouseEnter={() => setActiveIndex(idx)}
                   onFocus={() => setActiveIndex(idx)}
-                  className={`group transition-colors ${
-                    isActive ? "bg-[#17334A]/45" : "hover:bg-[#17334A]/20"
-                  }`}
+                  className="glass-pill-interactive group rounded-2xl"
                 >
                   <button
                     type="button"
@@ -154,9 +153,9 @@ export function ServicesSection() {
           </div>
 
           {/* Right Pane (55%): Sticky Precision Vector Multimodal & Reach-Stacker Stage */}
-          <div className="lg:sticky lg:top-28">
-            <div className="relative overflow-hidden rounded-sm border border-[#C7A66B]/25 bg-[#091827] p-6 sm:p-8">
-              <div className="flex items-center justify-between border-b border-[#17334A] pb-4">
+          <div className="lg:sticky lg:top-8">
+            <div className="glass-surface-elevated relative overflow-hidden rounded-3xl p-6 sm:p-8">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C7A66B]">
                   Capability {String(activeIndex + 1).padStart(2, "0")} / 09
                 </span>
@@ -299,7 +298,7 @@ export function ServicesSection() {
                 </svg>
               </div>
 
-              <div className="border-t border-[#17334A] pt-5">
+              <div className="border-t border-white/10 pt-5">
                 <h3 className="font-heading text-2xl font-semibold text-[#F4F5F6]">
                   {activeService.title}
                 </h3>
@@ -309,7 +308,7 @@ export function ServicesSection() {
                 <div className="mt-5 flex flex-wrap gap-3">
                   <Link
                     href={`/${activeService.slug}`}
-                    className="inline-flex items-center gap-2 rounded-sm bg-[#C7A66B] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#091827] hover:bg-[#d9be8d]"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#C7A66B] px-5 py-2.5 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-[#091827] hover:bg-[#d9be8d]"
                   >
                     Learn More
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -318,7 +317,7 @@ export function ServicesSection() {
                     href={`/request-a-quote?service=${encodeURIComponent(
                       activeService.title
                     )}`}
-                    className="inline-flex items-center rounded-sm border border-[#F4F5F6]/30 bg-[#091827]/70 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F4F5F6] hover:border-[#C7A66B]"
+                    className="glass-pill-interactive inline-flex items-center rounded-xl px-5 py-2.5 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-[#F4F5F6]"
                   >
                     Request a Quote
                   </Link>

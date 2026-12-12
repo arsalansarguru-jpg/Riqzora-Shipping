@@ -64,7 +64,7 @@ export default function GlobalNetworkPage() {
               {MARKET_TIERS.map((tier) => (
                 <div
                   key={tier.region}
-                  className="rounded-sm border border-[#17334A] bg-[#091827] p-7"
+                  className="glass-surface-base rounded-3xl p-7"
                 >
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#C7A66B]">
                     {tier.badge.includes("Headquarters") ? (
@@ -87,7 +87,7 @@ export default function GlobalNetworkPage() {
             <div className="mt-12 flex justify-start">
               <Link
                 href="/request-a-quote"
-                className="inline-flex items-center gap-2 rounded-sm bg-[#C7A66B] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] hover:bg-[#d9be8d]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#C7A66B] px-7 py-3.5 font-heading text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] hover:bg-[#d9be8d]"
               >
                 Enquire About a Route
                 <ArrowRight className="h-4 w-4" />

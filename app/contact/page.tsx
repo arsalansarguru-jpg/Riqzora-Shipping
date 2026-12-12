@@ -38,7 +38,7 @@ export default function ContactPage() {
                 </p>
               </div>
 
-              <div className="space-y-5 rounded-sm border border-[#17334A] bg-[#0b1f31] p-6">
+              <div className="glass-surface-base space-y-5 rounded-3xl p-6">
                 <div className="flex items-start gap-3.5">
                   <MapPin className="mt-0.5 h-5 w-5 text-[#C7A66B]" />
                   <div>
@@ -82,7 +82,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="rounded-sm border border-[#C7A66B]/30 bg-[#0d2033] p-6">
+              <div className="glass-surface-elevated rounded-3xl p-6">
                 <h3 className="font-heading text-lg font-semibold text-[#F4F5F6]">
                   Need a Shipment Quotation?
                 </h3>
@@ -92,7 +92,7 @@ export default function ContactPage() {
                 </p>
                 <Link
                   href="/request-a-quote"
-                  className="mt-5 inline-flex items-center gap-2 rounded-sm bg-[#C7A66B] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] hover:bg-[#d9be8d]"
+                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#C7A66B] px-5 py-3 font-heading text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] hover:bg-[#d9be8d]"
                 >
                   Request a Quote
                   <ArrowRight className="h-4 w-4" />

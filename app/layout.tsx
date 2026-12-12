@@ -85,7 +85,7 @@ export default function RootLayout({
       lang="en"
       className={`${sora.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#091827] text-[#F4F5F6] selection:bg-[#C7A66B] selection:text-[#091827]">
+      <body className="min-h-full flex flex-col bg-[#091827] text-[#F4F5F6] selection:bg-[#C7A66B] selection:text-[#091827] lg:pl-[var(--sidebar-offset,96px)] transition-[padding] duration-300 ease-out">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-[#C7A66B] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#091827]"

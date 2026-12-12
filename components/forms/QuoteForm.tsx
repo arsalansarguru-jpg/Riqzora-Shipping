@@ -114,7 +114,7 @@ export function QuoteForm({ initialService }: QuoteFormProps) {
 
   if (successRef) {
     return (
-      <div className="rounded-sm border border-[#C7A66B]/40 bg-[#0d2033] p-8 text-center sm:p-12">
+      <div className="glass-surface-elevated rounded-3xl p-8 text-center sm:p-12">
         <CheckCircle2 className="mx-auto h-12 w-12 text-[#C7A66B]" />
         <h2 className="mt-5 font-heading text-2xl font-semibold text-[#F4F5F6]">
           Quotation Request Received
@@ -139,7 +139,7 @@ export function QuoteForm({ initialService }: QuoteFormProps) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-8 rounded-sm border border-[#17334A] bg-[#0b1f31] p-6 sm:p-10"
+      className="glass-surface-elevated space-y-8 rounded-3xl p-6 sm:p-10"
     >
       {/* Honeypot field */}
       <input
@@ -224,7 +224,7 @@ export function QuoteForm({ initialService }: QuoteFormProps) {
               name="serviceType"
               value={form.serviceType}
               onChange={handleChange}
-              className="mt-2 w-full rounded-sm border border-[#17334A] bg-[#091827] px-4 py-3 text-sm text-[#F4F5F6] focus:border-[#C7A66B] focus:outline-none"
+              className="glass-input mt-2 w-full px-4 py-3 text-sm"
             >
               {SERVICE_OPTIONS.map((opt) => (
                 <option key={opt} value={opt}>
@@ -289,7 +289,7 @@ export function QuoteForm({ initialService }: QuoteFormProps) {
               value={form.cargoDescription}
               onChange={handleChange}
               placeholder="Commodity type, HS code if known, packaging type (pallets, crates, loose, etc.)"
-              className="mt-2 w-full rounded-sm border border-[#17334A] bg-[#091827] px-4 py-3 text-sm text-[#F4F5F6] placeholder:text-[#8793A0]/60 focus:border-[#C7A66B] focus:outline-none"
+              className="glass-input mt-2 w-full px-4 py-3 text-sm"
             />
             {fieldErrors.cargoDescription?.[0] && (
               <p className="mt-1.5 text-xs text-red-400">
@@ -326,7 +326,7 @@ export function QuoteForm({ initialService }: QuoteFormProps) {
                 name="containerType"
                 value={form.containerType}
                 onChange={handleChange}
-                className="mt-2 w-full rounded-sm border border-[#17334A] bg-[#091827] px-4 py-3 text-sm text-[#F4F5F6] focus:border-[#C7A66B] focus:outline-none"
+                className="glass-input mt-2 w-full px-4 py-3 text-sm"
               >
                 {CONTAINER_TYPES.map((type) => (
                   <option key={type} value={type}>
@@ -359,7 +359,7 @@ export function QuoteForm({ initialService }: QuoteFormProps) {
               value={form.additionalInstructions}
               onChange={handleChange}
               placeholder="Incoterms, customs clearance needs, warehousing, or special handling instructions"
-              className="mt-2 w-full rounded-sm border border-[#17334A] bg-[#091827] px-4 py-3 text-sm text-[#F4F5F6] placeholder:text-[#8793A0]/60 focus:border-[#C7A66B] focus:outline-none"
+              className="glass-input mt-2 w-full px-4 py-3 text-sm"
             />
           </div>
         </div>
@@ -376,7 +376,7 @@ export function QuoteForm({ initialService }: QuoteFormProps) {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#C7A66B] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] transition-colors hover:bg-[#d9be8d] disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C7A66B] px-8 py-3.5 font-heading text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] transition-colors hover:bg-[#d9be8d] disabled:opacity-60"
         >
           {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
           {submitting ? "Submitting Request..." : "Submit Quotation Request"}
@@ -418,7 +418,7 @@ function Field({
         value={value}
         onChange={onChange}
         placeholder={placeholder}
-        className="mt-2 w-full rounded-sm border border-[#17334A] bg-[#091827] px-4 py-3 text-sm text-[#F4F5F6] placeholder:text-[#8793A0]/60 focus:border-[#C7A66B] focus:outline-none"
+        className="glass-input mt-2 w-full px-4 py-3 text-sm"
       />
       {error && <p className="mt-1.5 text-xs text-red-400">{error}</p>}
     </div>

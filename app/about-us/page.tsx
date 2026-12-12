@@ -72,7 +72,7 @@ export default function AboutUsPage() {
               </div>
 
               <div className="space-y-6 lg:col-span-5">
-                <div className="rounded-sm border border-[#17334A] bg-[#0b1f31] p-6">
+                <div className="glass-surface-base rounded-3xl p-6">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C7A66B]">
                     Our Mission
                   </p>
@@ -82,7 +82,7 @@ export default function AboutUsPage() {
                     with dependable partner networks and clear communication.
                   </p>
                 </div>
-                <div className="rounded-sm border border-[#17334A] bg-[#0b1f31] p-6">
+                <div className="glass-surface-base rounded-3xl p-6">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C7A66B]">
                     Our Vision
                   </p>
@@ -106,7 +106,7 @@ export default function AboutUsPage() {
                   return (
                     <div
                       key={val.title}
-                      className="rounded-sm border border-[#17334A] bg-[#0b1f31] p-6"
+                      className="glass-surface-base rounded-3xl p-6"
                     >
                       <Icon className="h-6 w-6 text-[#C7A66B]" />
                       <h3 className="mt-4 font-heading text-lg font-semibold text-[#F4F5F6]">
@@ -122,7 +122,7 @@ export default function AboutUsPage() {
             </div>
 
             {/* 4-Stage Operating Model */}
-            <div className="mt-20 rounded-sm border border-[#17334A] bg-[#0b1f31] p-8 sm:p-10">
+            <div className="glass-surface-elevated mt-20 rounded-3xl p-8 sm:p-10">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C7A66B]">
                 Coordinated Workflow
               </p>
@@ -150,7 +150,7 @@ export default function AboutUsPage() {
               <div className="mt-8 border-t border-[#17334A] pt-6">
                 <Link
                   href="/request-a-quote"
-                  className="inline-flex items-center gap-2 rounded-sm bg-[#C7A66B] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] hover:bg-[#d9be8d]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#C7A66B] px-6 py-3 font-heading text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] hover:bg-[#d9be8d]"
                 >
                   Request a Quote
                   <ArrowRight className="h-4 w-4" />

@@ -6,8 +6,9 @@ import { SERVICES } from "@/lib/data/services";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#C7A66B]/20 bg-[#07131f] text-[#F4F5F6]">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <footer className="bg-[#091827] pt-6 pb-6 text-[#F4F5F6]">
+      <div className="glass-surface-base mx-4 rounded-3xl px-6 py-14 sm:px-10 lg:mx-6 lg:px-12">
+        <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Summary */}
           <div className="space-y-5">
@@ -120,7 +121,7 @@ export function Footer() {
             <div className="mt-6">
               <Link
                 href="/request-a-quote"
-                className="inline-flex items-center justify-center rounded-sm border border-[#C7A66B] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#C7A66B] transition-colors hover:bg-[#C7A66B] hover:text-[#091827]"
+                className="glass-pill-interactive inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#C7A66B]"
               >
                 Start an Enquiry
               </Link>
@@ -128,11 +129,12 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#17334A]/60 pt-8 text-xs text-[#8793A0] sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#8793A0] sm:flex-row sm:items-center">
           <p>
             &copy; 2026 {BRAND.name}. All rights reserved.
           </p>
           <p>Dubai, United Arab Emirates &bull; UAE &bull; India &bull; International Markets</p>
+        </div>
         </div>
       </div>
     </footer>

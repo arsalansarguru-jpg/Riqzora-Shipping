@@ -32,7 +32,7 @@ export default function ServicesPage() {
               {SERVICES.map((service) => (
                 <article
                   key={service.slug}
-                  className="group flex flex-col overflow-hidden rounded-sm border border-[#17334A] bg-[#0b1f31] transition-colors hover:border-[#C7A66B]/60"
+                  className="glass-surface-base group flex flex-col overflow-hidden rounded-3xl transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <div className="relative h-48 w-full overflow-hidden">
                     <Image

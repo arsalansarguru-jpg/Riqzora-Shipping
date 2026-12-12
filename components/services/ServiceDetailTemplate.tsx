@@ -40,7 +40,7 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
 
               <div className="grid gap-8 sm:grid-cols-2">
                 {/* Capabilities */}
-                <div className="rounded-sm border border-[#17334A] bg-[#0b1f31] p-6">
+                <div className="glass-surface-base rounded-3xl p-6">
                   <div className="flex items-center gap-2.5 text-[#C7A66B]">
                     <CheckCircle2 className="h-5 w-5" />
                     <h3 className="font-heading text-lg font-semibold text-[#F4F5F6]">
@@ -58,7 +58,7 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
                 </div>
 
                 {/* Typical Customer Requirements */}
-                <div className="rounded-sm border border-[#17334A] bg-[#0b1f31] p-6">
+                <div className="glass-surface-base rounded-3xl p-6">
                   <div className="flex items-center gap-2.5 text-[#C7A66B]">
                     <ClipboardList className="h-5 w-5" />
                     <h3 className="font-heading text-lg font-semibold text-[#F4F5F6]">
@@ -79,7 +79,7 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
 
             {/* Sidebar CTA */}
             <aside className="lg:col-span-4">
-              <div className="sticky top-28 rounded-sm border border-[#C7A66B]/30 bg-[#0d2033] p-7">
+              <div className="glass-surface-elevated sticky top-8 rounded-3xl p-7">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C7A66B]">
                   Request Coordination
                 </p>
@@ -96,14 +96,14 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
                     href={`/request-a-quote?service=${encodeURIComponent(
                       service.title
                     )}`}
-                    className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#C7A66B] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] transition-colors hover:bg-[#d9be8d]"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C7A66B] px-5 py-3 font-heading text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] transition-colors hover:bg-[#d9be8d]"
                   >
                     Request a Quote
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center justify-center rounded-sm border border-[#17334A] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#F4F5F6] transition-colors hover:border-[#C7A66B]"
+                    className="glass-pill-interactive inline-flex items-center justify-center rounded-xl px-5 py-3 font-heading text-xs font-semibold uppercase tracking-[0.16em] text-[#F4F5F6]"
                   >
                     Contact Our Team
                   </Link>
@@ -134,7 +134,7 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
                   <Link
                     key={item.slug}
                     href={`/${item.slug}`}
-                    className="group rounded-sm border border-[#17334A] bg-[#091827] p-6 transition-colors hover:border-[#C7A66B]/60"
+                    className="glass-surface-base group rounded-3xl p-6 transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     <h3 className="font-heading text-lg font-semibold text-[#F4F5F6] group-hover:text-[#C7A66B]">
                       {item.title}

@@ -10,7 +10,7 @@ export function ContactCtaSection() {
       className="border-t border-[#17334A]/60 bg-[#091827] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-sm border border-[#C7A66B]/30 bg-[#091827] p-8 text-center sm:p-14">
+        <div className="glass-surface-elevated relative overflow-hidden rounded-3xl p-8 text-center sm:p-14">
           <Image
             src="/images/ocean-horizon.jpg"
             alt="Calm twilight ocean horizon"
@@ -38,20 +38,20 @@ export function ContactCtaSection() {
             <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
               <Link
                 href="/request-a-quote"
-                className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#C7A66B] px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] transition-colors hover:bg-[#d9be8d]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C7A66B] px-8 py-4 font-heading text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] transition-colors hover:bg-[#d9be8d]"
               >
                 Request a Quote
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center rounded-sm border border-[#C7A66B]/50 px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#F4F5F6] transition-colors hover:border-[#C7A66B] hover:text-[#C7A66B]"
+                className="glass-pill-interactive inline-flex items-center justify-center rounded-xl px-8 py-4 font-heading text-xs font-semibold uppercase tracking-[0.16em] text-[#F4F5F6]"
               >
                 Contact Our Team
               </Link>
             </div>
 
-            <div className="mt-12 grid gap-6 border-t border-[#17334A] pt-8 text-sm text-[#F4F5F6]/85 sm:grid-cols-3">
+            <div className="mt-12 grid gap-6 border-t border-white/10 pt-8 text-sm text-[#F4F5F6]/85 sm:grid-cols-3">
               <div className="flex flex-col items-center gap-2">
                 <Mail className="h-4 w-4 text-[#C7A66B]" />
                 <a

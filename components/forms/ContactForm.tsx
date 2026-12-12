@@ -71,7 +71,7 @@ export function ContactForm() {
 
   if (reference) {
     return (
-      <div className="rounded-sm border border-[#C7A66B]/40 bg-[#0d2033] p-8 text-center">
+      <div className="glass-surface-elevated rounded-3xl p-8 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-[#C7A66B]" />
         <h3 className="mt-4 font-heading text-xl font-semibold text-[#F4F5F6]">
           Message Received
@@ -87,7 +87,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-5 rounded-sm border border-[#17334A] bg-[#0b1f31] p-6 sm:p-8"
+      className="glass-surface-elevated space-y-5 rounded-3xl p-6 sm:p-8"
     >
       <input
         type="text"
@@ -123,7 +123,7 @@ export function ContactForm() {
             name="fullName"
             value={form.fullName}
             onChange={handleChange}
-            className="mt-2 w-full rounded-sm border border-[#17334A] bg-[#091827] px-4 py-3 text-sm text-[#F4F5F6] focus:border-[#C7A66B] focus:outline-none"
+            className="glass-input mt-2 w-full px-4 py-3 text-sm"
           />
           {errors.fullName?.[0] && (
             <p className="mt-1 text-xs text-red-400">{errors.fullName[0]}</p>
@@ -142,7 +142,7 @@ export function ContactForm() {
             name="companyName"
             value={form.companyName}
             onChange={handleChange}
-            className="mt-2 w-full rounded-sm border border-[#17334A] bg-[#091827] px-4 py-3 text-sm text-[#F4F5F6] focus:border-[#C7A66B] focus:outline-none"
+            className="glass-input mt-2 w-full px-4 py-3 text-sm"
           />
         </div>
       </div>
@@ -209,7 +209,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#C7A66B] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] transition-colors hover:bg-[#d9be8d] disabled:opacity-60 sm:w-auto"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#C7A66B] px-6 py-3.5 font-heading text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] transition-colors hover:bg-[#d9be8d] disabled:opacity-60 sm:w-auto"
       >
         {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
         {submitting ? "Sending..." : "Send Message"}
