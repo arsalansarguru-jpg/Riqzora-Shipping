@@ -2,15 +2,31 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
+import { COMPASS_EXITING_EVENT } from "@/components/ui/CompassGimbalPreloader";
 
 export function HeroSection() {
   const reducedMotion = useReducedMotion();
   const scrollProgress = useScrollProgress();
+  const [settlingZoom, setSettlingZoom] = useState(false);
 
-  const imageScale = reducedMotion ? 1 : 1 + Math.min(scrollProgress * 0.16, 0.09);
+  useEffect(() => {
+    if (reducedMotion) return;
+    const onExit = () => {
+      setSettlingZoom(true);
+      window.setTimeout(() => setSettlingZoom(false), 900);
+    };
+    window.addEventListener(COMPASS_EXITING_EVENT, onExit);
+    return () => window.removeEventListener(COMPASS_EXITING_EVENT, onExit);
+  }, [reducedMotion]);
+
+  const baseScale = settlingZoom ? 1.04 : 1;
+  const imageScale = reducedMotion
+    ? 1
+    : baseScale + Math.min(scrollProgress * 0.16, 0.09);
   const imageTranslateY = reducedMotion
     ? 0
     : Math.min(scrollProgress * 40, 22);
@@ -23,7 +39,7 @@ export function HeroSection() {
       {/* Full-Bleed Top-Down Bird's-Eye Aerial Maritime Photography */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-transform duration-150 ease-out will-change-transform"
+        className="pointer-events-none absolute inset-0 transition-transform duration-700 ease-out will-change-transform"
         style={{
           transform: `scale(${imageScale}) translate3d(0, ${imageTranslateY}px, 0)`,
         }}

@@ -7,6 +7,7 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const COMPASS_STORAGE_KEY = "riqzora_compass_seen";
 const COMPASS_EVENT = "riqzora-compass-change";
+export const COMPASS_EXITING_EVENT = "riqzora-compass-exiting";
 
 function subscribeCompass(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -19,6 +20,8 @@ function subscribeCompass(callback: () => void) {
 
 function getCompassSnapshot(): boolean {
   try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("intro") === "1") return false;
     return window.sessionStorage.getItem(COMPASS_STORAGE_KEY) === "true";
   } catch {
     return false;
@@ -39,9 +42,9 @@ export function CompassGimbalPreloader() {
   );
   const reducedMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
-  const tlRef = useRef<gsap.core.Timeline | null>(null);
+  const exitStartedRef = useRef(false);
 
-  const completeIntro = useCallback(() => {
+  const finishAndUnmount = useCallback(() => {
     document.body.style.overflow = "";
     try {
       window.sessionStorage.setItem(COMPASS_STORAGE_KEY, "true");
@@ -51,19 +54,52 @@ export function CompassGimbalPreloader() {
     }
   }, []);
 
-  const handleSkip = useCallback(() => {
-    tlRef.current?.kill();
-    if (!rootRef.current) {
-      completeIntro();
-      return;
-    }
-    gsap.to(rootRef.current, {
-      opacity: 0,
-      duration: 0.2,
-      ease: "power2.out",
-      onComplete: completeIntro,
-    });
-  }, [completeIntro]);
+  const triggerExit = useCallback(
+    (fast = false) => {
+      if (exitStartedRef.current) return;
+      exitStartedRef.current = true;
+
+      window.dispatchEvent(new Event(COMPASS_EXITING_EVENT));
+
+      if (!rootRef.current) {
+        finishAndUnmount();
+        return;
+      }
+
+      if (fast || reducedMotion) {
+        gsap.to(rootRef.current, {
+          opacity: 0,
+          duration: 0.2,
+          ease: "power2.out",
+          onComplete: finishAndUnmount,
+        });
+        return;
+      }
+
+      const exitTl = gsap.timeline({ onComplete: finishAndUnmount });
+      exitTl
+        .to(
+          ".compass-stage",
+          {
+            scale: 1.35,
+            opacity: 0,
+            duration: 0.65,
+            ease: "power3.inOut",
+          },
+          0
+        )
+        .to(
+          rootRef.current,
+          {
+            opacity: 0,
+            duration: 0.65,
+            ease: "power3.inOut",
+          },
+          0
+        );
+    },
+    [finishAndUnmount, reducedMotion]
+  );
 
   useEffect(() => {
     if (seen || !rootRef.current) {
@@ -71,75 +107,95 @@ export function CompassGimbalPreloader() {
       return;
     }
 
+    exitStartedRef.current = false;
     document.body.style.overflow = "hidden";
 
+    if (reducedMotion) {
+      const timer = window.setTimeout(() => triggerExit(true), 50);
+      return () => {
+        window.clearTimeout(timer);
+        document.body.style.overflow = "";
+      };
+    }
+
     const ctx = gsap.context(() => {
-      if (reducedMotion) {
-        gsap.to(rootRef.current, {
-          opacity: 0,
-          duration: 0.2,
-          delay: 0.05,
-          ease: "power1.out",
-          onComplete: completeIntro,
-        });
-        return;
-      }
+      const introTl = gsap.timeline();
 
-      const tl = gsap.timeline({
-        onComplete: completeIntro,
-      });
-      tlRef.current = tl;
-
-      // Beat 1 (0.0s - 0.85s): Outer Degree Ring + Counter-Rotating Gimbal & 055 ENE Bearing Sweep
-      tl.fromTo(
-        ".compass-outer-ring",
-        { rotation: -35, opacity: 0 },
-        { rotation: 0, opacity: 1, duration: 0.85, ease: "power3.out" },
-        0
-      )
+      // Layer 1: Outer Azimuth Ring (-45deg -> 0deg over 1.6s)
+      introTl
         .fromTo(
-          ".compass-inner-gimbal",
-          { rotation: 25, opacity: 0 },
-          { rotation: 0, opacity: 1, duration: 0.85, ease: "power3.out" },
-          0.05
+          ".compass-outer-ring",
+          { rotation: -45, opacity: 0 },
+          { rotation: 0, opacity: 1, duration: 1.6, ease: "power3.out" },
+          0
         )
+        // Layer 2: Middle Vernier Ring (+60deg -> 0deg counter-rotation over 1.6s)
+        .fromTo(
+          ".compass-vernier-ring",
+          { rotation: 60, opacity: 0 },
+          { rotation: 0, opacity: 1, duration: 1.6, ease: "power3.out" },
+          0
+        )
+        // Bearing indicator locking onto 055° ENE — DUBAI
         .fromTo(
           ".compass-lubber-needle",
-          { rotation: -40 },
-          { rotation: 55, duration: 0.85, ease: "power3.inOut" },
+          { rotation: -30, opacity: 0 },
+          { rotation: 55, opacity: 1, duration: 1.5, ease: "power3.inOut" },
           0.1
         )
-        // Beat 2 (0.45s - 1.25s): Approved Logo & Tagline Emergence
+        // Layer 3: Approved Logo emergence at 0.4s inside frosted dial
         .fromTo(
           ".compass-logo-dial",
-          { scale: 0.92, opacity: 0 },
+          { scale: 0.94, opacity: 0 },
           { scale: 1, opacity: 1, duration: 0.75, ease: "power2.out" },
-          0.45
+          0.4
         )
         .fromTo(
           ".compass-tagline",
           { y: 8, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" },
-          0.7
-        )
-        // Beat 3 (1.35s - 2.10s): Optical Iris Expansion Reveal
-        .to(
-          ".compass-stage",
-          { scale: 2.8, opacity: 0, duration: 0.75, ease: "power3.inOut" },
-          1.35
-        )
-        .to(
-          rootRef.current,
-          { opacity: 0, duration: 0.65, ease: "power3.inOut" },
-          1.45
+          { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" },
+          0.65
         );
     }, rootRef);
 
+    // Gate exit on BOTH 2.4s minimum hold AND fonts/page readiness (4.0s safety cap)
+    let cancelled = false;
+    const minHoldPromise = new Promise<void>((resolve) => {
+      window.setTimeout(resolve, 2400);
+    });
+
+    const assetsReadyPromise = new Promise<void>((resolve) => {
+      const fontsReady =
+        typeof document !== "undefined" && document.fonts?.ready
+          ? document.fonts.ready.then(() => undefined)
+          : Promise.resolve();
+
+      const windowLoaded =
+        document.readyState === "complete"
+          ? Promise.resolve()
+          : new Promise<void>((res) => {
+              window.addEventListener("load", () => res(), { once: true });
+            });
+
+      Promise.all([fontsReady, windowLoaded]).then(() => resolve());
+    });
+
+    const safetyTimeout = window.setTimeout(() => {
+      if (!cancelled) triggerExit(false);
+    }, 4000);
+
+    Promise.all([minHoldPromise, assetsReadyPromise]).then(() => {
+      window.clearTimeout(safetyTimeout);
+      if (!cancelled) triggerExit(false);
+    });
+
     return () => {
+      cancelled = true;
+      window.clearTimeout(safetyTimeout);
       ctx.revert();
       document.body.style.overflow = "";
     };
-  }, [seen, reducedMotion, completeIntro]);
+  }, [seen, reducedMotion, triggerExit]);
 
   if (seen) return null;
 
@@ -148,7 +204,7 @@ export function CompassGimbalPreloader() {
       ref={rootRef}
       role="presentation"
       aria-hidden="true"
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-between overflow-hidden bg-[#091827] py-8"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-between overflow-hidden bg-[#091827] py-8 opacity-100 will-change-[opacity]"
     >
       {/* Subtle Radial Ocean Glow & Hairline Latitude/Longitude Crosshairs */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(23,51,74,0.45)_0%,transparent_65%)]" />
@@ -160,13 +216,13 @@ export function CompassGimbalPreloader() {
         DUBAI &bull; UNITED ARAB EMIRATES
       </p>
 
-      {/* Centerpiece Multi-Ring Nautical Compass */}
-      <div className="compass-stage relative z-10 flex flex-col items-center">
+      {/* Centerpiece 3-Layer Nautical Compass */}
+      <div className="compass-stage relative z-10 flex flex-col items-center will-change-[transform,opacity]">
         <div className="relative flex h-[300px] w-[300px] items-center justify-center sm:h-[380px] sm:w-[380px]">
-          {/* Outer Degree Ring (72 Ticks + Cardinals + Degree Numerals) */}
+          {/* Layer 1: Outer Azimuth Ring (72 Ticks + Cardinals) */}
           <svg
             viewBox="0 0 380 380"
-            className="compass-outer-ring absolute inset-0 h-full w-full opacity-0"
+            className="compass-outer-ring absolute inset-0 h-full w-full will-change-[transform,opacity]"
           >
             <circle
               cx="190"
@@ -177,16 +233,6 @@ export function CompassGimbalPreloader() {
               strokeOpacity="0.45"
               strokeWidth="1"
             />
-            <circle
-              cx="190"
-              cy="190"
-              r="164"
-              fill="none"
-              stroke="#C7A66B"
-              strokeOpacity="0.2"
-              strokeWidth="1"
-            />
-
             {TICK_INDICES.map((i) => {
               const angle = i * 5;
               const isMajor = i % 18 === 0;
@@ -208,7 +254,6 @@ export function CompassGimbalPreloader() {
               );
             })}
 
-            {/* Cardinal & Degree Numerals */}
             <text
               x="190"
               y="34"
@@ -252,16 +297,36 @@ export function CompassGimbalPreloader() {
             </text>
           </svg>
 
-          {/* Inner Counter-Rotating Frosted-Glass Gimbal Ring */}
-          <div className="compass-inner-gimbal relative flex h-[210px] w-[210px] items-center justify-center rounded-full border border-[#C7A66B]/70 bg-[#17334A]/35 opacity-0 shadow-[0_0_50px_rgba(199,166,107,0.16)] backdrop-blur-xl sm:h-[260px] sm:w-[260px]">
-            {/* Lubber-Line Pointer Needle Sweeping to 055° ENE */}
-            <div className="compass-lubber-needle pointer-events-none absolute inset-0">
-              <div className="mx-auto mt-1.5 h-4 w-0.5 bg-[#C7A66B] shadow-[0_0_12px_rgba(199,166,107,0.85)]" />
-              <div className="mx-auto -mt-0.5 h-2 w-2 rotate-45 bg-[#C7A66B]" />
-            </div>
+          {/* Layer 2: Middle Vernier Ring (Counter-Rotating Dashed Gold + 055° ENE Bearing) */}
+          <svg
+            viewBox="0 0 380 380"
+            className="compass-vernier-ring pointer-events-none absolute inset-0 h-full w-full will-change-[transform,opacity]"
+          >
+            <circle
+              cx="190"
+              cy="190"
+              r="146"
+              fill="none"
+              stroke="#C7A66B"
+              strokeOpacity="0.55"
+              strokeWidth="1"
+              strokeDasharray="4 6"
+            />
+          </svg>
 
-            {/* Approved Logo Emergence Inside Compass Dial */}
-            <div className="compass-logo-dial px-5 opacity-0">
+          {/* Illuminated 055° ENE Bearing Indicator Needle */}
+          <div className="compass-lubber-needle pointer-events-none absolute inset-[26px] will-change-[transform,opacity]">
+            <div className="mx-auto flex flex-col items-center">
+              <div className="h-3.5 w-0.5 bg-[#C7A66B] shadow-[0_0_12px_rgba(199,166,107,0.85)]" />
+              <span className="mt-1 rounded-sm bg-[#091827]/90 px-1.5 py-0.5 font-heading text-[8px] font-semibold tracking-[0.16em] text-[#C7A66B]">
+                055&deg; ENE
+              </span>
+            </div>
+          </div>
+
+          {/* Layer 3: Inner Frosted Dial Holding Unmodified Approved Logo */}
+          <div className="relative flex h-[200px] w-[200px] items-center justify-center rounded-full border border-[#C7A66B]/60 bg-[#17334A]/45 shadow-[0_0_50px_rgba(199,166,107,0.16)] backdrop-blur-xl sm:h-[244px] sm:w-[244px]">
+            <div className="compass-logo-dial px-5 opacity-0 will-change-[transform,opacity]">
               <Image
                 src="/brand/riqzora-primary.png"
                 alt="Riqzora Shipping & Logistics"
@@ -275,7 +340,7 @@ export function CompassGimbalPreloader() {
         </div>
 
         {/* Tagline Below Compass Rim */}
-        <div className="compass-tagline mt-6 text-center opacity-0">
+        <div className="compass-tagline mt-6 text-center opacity-0 will-change-[transform,opacity]">
           <p className="font-heading text-xs font-medium uppercase tracking-[0.26em] text-[#F4F5F6]/85">
             MOVING TRADE. CONNECTING MARKETS.
           </p>
@@ -290,7 +355,7 @@ export function CompassGimbalPreloader() {
       {/* Skip Intro Control */}
       <button
         type="button"
-        onClick={handleSkip}
+        onClick={() => triggerExit(true)}
         className="fixed right-6 bottom-6 z-[101] rounded-lg px-3 py-1.5 font-heading text-[11px] font-medium uppercase tracking-[0.2em] text-[#8793A0] transition-colors hover:text-[#C7A66B]"
       >
         SKIP INTRO
