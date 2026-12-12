@@ -5,7 +5,7 @@ export const BRAND = {
   tagline: "MOVING TRADE. CONNECTING MARKETS.",
   concept: "RIQZORA — BEYOND BOUNDARIES",
   location: "Dubai, United Arab Emirates",
-  email: "assist@riqzorashipping.com",
+  email: "info@riqzorashipping.com",
   domain: "https://www.riqzorashipping.com",
   websiteDisplay: "www.riqzorashipping.com",
   markets: ["UAE", "India", "International Markets"],

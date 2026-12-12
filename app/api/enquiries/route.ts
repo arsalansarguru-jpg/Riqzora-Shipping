@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json(
           {
             error:
-              "Enquiry storage is not yet configured (missing Supabase environment variables). Please email assist@riqzorashipping.com directly.",
+              "Enquiry storage is not yet configured (missing Supabase environment variables). Please email info@riqzorashipping.com directly.",
             referenceNumber,
           },
           { status: 503 }
@@ -124,7 +124,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "Enquiry database is not yet configured (missing Supabase environment variables). Please email assist@riqzorashipping.com directly.",
+            "Enquiry database is not yet configured (missing Supabase environment variables). Please email info@riqzorashipping.com directly.",
           referenceNumber,
         },
         { status: 503 }

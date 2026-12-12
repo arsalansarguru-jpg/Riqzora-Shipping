@@ -123,7 +123,7 @@ export function GlobalSection() {
             </div>
 
             {/* Active Market Detail */}
-            <div className="rounded-2xl border border-white/10 bg-[#091827]/55 p-5">
+            <div className="glass-surface-elevated rounded-2xl p-5">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#C7A66B]">
                 <Compass className="h-3.5 w-3.5" />
                 <span>{activeMarket.badge}</span>
@@ -176,7 +176,7 @@ export function GlobalSection() {
               </div>
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091827]/85 via-transparent to-[#091827]/20" />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-2 p-5">
-                <span className="rounded-sm border border-[#C7A66B]/30 bg-[#091827]/85 px-3 py-1.5 text-xs font-medium text-[#C7A66B] backdrop-blur-sm">
+                <span className="glass-surface-elevated rounded-xl px-3 py-1.5 text-xs font-medium text-[#C7A66B]">
                   {activeMarket.focusLabel}
                 </span>
                 <span className="text-[11px] text-[#F4F5F6]/70">

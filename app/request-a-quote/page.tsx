@@ -28,7 +28,7 @@ export default function RequestAQuotePage() {
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <Suspense
               fallback={
-                <div className="rounded-sm border border-[#17334A] bg-[#0b1f31] p-10 text-center text-sm text-[#8793A0]">
+                <div className="glass-surface-elevated rounded-3xl p-10 text-center text-sm text-[#8793A0]">
                   Loading quotation form...
                 </div>
               }

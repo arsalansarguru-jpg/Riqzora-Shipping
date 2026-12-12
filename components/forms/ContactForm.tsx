@@ -63,7 +63,7 @@ export function ContactForm() {
 
       setReference(data.referenceNumber || "RQZ-MESSAGE");
     } catch {
-      setSubmitError("Network error. Please email assist@riqzorashipping.com.");
+      setSubmitError("Network error. Please email info@riqzorashipping.com.");
     } finally {
       setSubmitting(false);
     }
@@ -103,7 +103,7 @@ export function ContactForm() {
       {submitError && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-sm border border-red-500/40 bg-red-950/35 p-4 text-sm text-red-200"
+          className="flex items-start gap-3 rounded-2xl border border-red-500/40 bg-red-950/45 p-4 text-sm text-red-200 backdrop-blur-md"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
           <span>{submitError}</span>
@@ -160,7 +160,7 @@ export function ContactForm() {
           type="email"
           value={form.email}
           onChange={handleChange}
-          className="mt-2 w-full rounded-sm border border-[#17334A] bg-[#091827] px-4 py-3 text-sm text-[#F4F5F6] focus:border-[#C7A66B] focus:outline-none"
+          className="glass-input mt-2 w-full px-4 py-3 text-sm"
         />
         {errors.email?.[0] && (
           <p className="mt-1 text-xs text-red-400">{errors.email[0]}</p>
@@ -179,7 +179,7 @@ export function ContactForm() {
           name="subject"
           value={form.subject}
           onChange={handleChange}
-          className="mt-2 w-full rounded-sm border border-[#17334A] bg-[#091827] px-4 py-3 text-sm text-[#F4F5F6] focus:border-[#C7A66B] focus:outline-none"
+          className="glass-input mt-2 w-full px-4 py-3 text-sm"
         />
         {errors.subject?.[0] && (
           <p className="mt-1 text-xs text-red-400">{errors.subject[0]}</p>
@@ -199,7 +199,7 @@ export function ContactForm() {
           rows={4}
           value={form.message}
           onChange={handleChange}
-          className="mt-2 w-full rounded-sm border border-[#17334A] bg-[#091827] px-4 py-3 text-sm text-[#F4F5F6] focus:border-[#C7A66B] focus:outline-none"
+          className="glass-input mt-2 w-full px-4 py-3 text-sm"
         />
         {errors.message?.[0] && (
           <p className="mt-1 text-xs text-red-400">{errors.message[0]}</p>

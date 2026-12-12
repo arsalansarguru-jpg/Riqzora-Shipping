@@ -22,6 +22,6 @@
 
 ## Outstanding Dependencies & Missing Credentials
 1. **Supabase Credentials:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` must be configured in `.env.local` and Vercel. Run `supabase/migrations/0001_create_enquiries.sql`.
-2. **Email Provider Credentials:** `RESEND_API_KEY` and verified `EMAIL_FROM` domain required for live email delivery to `assist@riqzorashipping.com`.
+2. **Email Provider Credentials:** `RESEND_API_KEY` and verified `EMAIL_FROM` domain required for live email delivery to `info@riqzorashipping.com`.
 3. **Official Phone / WhatsApp Number:** Intentionally omitted until supplied by the client.
 4. **Custom Domain DNS:** Connect `riqzorashipping.com` and `www.riqzorashipping.com` in Vercel.

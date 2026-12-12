@@ -105,7 +105,7 @@ export function QuoteForm({ initialService }: QuoteFormProps) {
       setSuccessRef(data.referenceNumber || "RQZ-SUBMITTED");
     } catch {
       setSubmitError(
-        "A network error occurred. Please try again or email assist@riqzorashipping.com."
+        "A network error occurred. Please try again or email info@riqzorashipping.com."
       );
     } finally {
       setSubmitting(false);
@@ -123,7 +123,7 @@ export function QuoteForm({ initialService }: QuoteFormProps) {
           Thank you for contacting Riqzora Shipping. Your enquiry has been
           logged for partner coordination.
         </p>
-        <div className="mt-6 inline-block rounded-sm border border-[#C7A66B]/30 bg-[#091827] px-6 py-3">
+        <div className="glass-surface-base mt-6 inline-block rounded-2xl px-6 py-3">
           <span className="block text-[11px] uppercase tracking-[0.18em] text-[#8793A0]">
             Submission Reference
           </span>
@@ -156,7 +156,7 @@ export function QuoteForm({ initialService }: QuoteFormProps) {
       {submitError && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-sm border border-red-500/40 bg-red-950/35 p-4 text-sm text-red-200"
+          className="flex items-start gap-3 rounded-2xl border border-red-500/40 bg-red-950/45 p-4 text-sm text-red-200 backdrop-blur-md"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
           <span>{submitError}</span>

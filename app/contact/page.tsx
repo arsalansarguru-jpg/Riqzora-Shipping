@@ -10,7 +10,7 @@ import { BRAND } from "@/lib/data/brand";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Riqzora Shipping in Dubai, UAE at assist@riqzorashipping.com for international shipping and logistics coordination.",
+    "Contact Riqzora Shipping in Dubai, UAE at info@riqzorashipping.com for international shipping and logistics coordination.",
   alternates: { canonical: "/contact" },
 };
 

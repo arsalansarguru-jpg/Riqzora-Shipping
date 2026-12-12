@@ -31,7 +31,7 @@ export async function sendEnquiryNotification(
   const fromAddress =
     process.env.EMAIL_FROM || "Riqzora Shipping <onboarding@resend.dev>";
   const toAddress =
-    process.env.ENQUIRY_RECIPIENT_EMAIL || "assist@riqzorashipping.com";
+    process.env.ENQUIRY_RECIPIENT_EMAIL || "info@riqzorashipping.com";
 
   const resend = new Resend(apiKey);
 
