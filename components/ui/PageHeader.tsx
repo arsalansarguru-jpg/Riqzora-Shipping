@@ -25,9 +25,12 @@ export function PageHeader({
         fill
         priority
         sizes="100vw"
-        className="object-cover opacity-25"
+        className="object-cover opacity-30"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#091827]/85 via-[#091827]/75 to-[#091827]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#091827]/85 via-[#091827]/75 to-[#091827]"
+      />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <nav

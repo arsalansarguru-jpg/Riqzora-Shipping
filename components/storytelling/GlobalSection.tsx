@@ -1,37 +1,84 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, Compass } from "lucide-react";
-import { GLOBE_HUBS, type GlobeHub } from "@/components/globe/DigitalGlobe";
 
-const GlobeCanvas = dynamic(
-  () => import("@/components/scenes/GlobeCanvas").then((mod) => mod.GlobeCanvas),
+interface MarketFocus {
+  id: "uae" | "india" | "international";
+  label: string;
+  badge: string;
+  headline: string;
+  description: string;
+  highlights: string[];
+  imageTransform: string;
+  focusLabel: string;
+}
+
+const MARKET_FOCUSES: MarketFocus[] = [
   {
-    ssr: false,
-    loading: () => (
-      <div className="flex h-full w-full items-center justify-center rounded-2xl border border-[#C7A66B]/20 bg-[#0c2033]/70">
-        <p className="text-xs uppercase tracking-[0.2em] text-[#8793A0]">
-          Loading Interactive Globe...
-        </p>
-      </div>
-    ),
-  }
-);
+    id: "uae",
+    label: "United Arab Emirates",
+    badge: "Headquarters & Priority Market",
+    headline: "Dubai Maritime & Air Gateway",
+    description:
+      "Anchored in Dubai, Riqzora coordinates sea freight, container shipping, air cargo, and customs brokerage for UAE importers, exporters, and regional trading enterprises.",
+    highlights: [
+      "Dubai commercial coordination hub",
+      "Partner-led FCL, LCL, and air cargo",
+      "Import & export clearance alignment",
+    ],
+    imageTransform: "scale(1.12) translate3d(8%, 2%, 0)",
+    focusLabel: "Focus: Arabian Gulf & UAE Corridor (Illustrative)",
+  },
+  {
+    id: "india",
+    label: "India",
+    badge: "Priority Market",
+    headline: "Bilateral India–UAE Trade Coordination",
+    description:
+      "Dedicated logistics coordination supporting commercial cargo flows between Indian maritime gateways, industrial centers, and UAE hubs through vetted partner networks.",
+    highlights: [
+      "Sea & air freight partner alignment",
+      "Container & breakbulk coordination",
+      "Documentation & clearance support",
+    ],
+    imageTransform: "scale(1.14) translate3d(-10%, -2%, 0)",
+    focusLabel: "Focus: Indian Subcontinent Corridor (Illustrative)",
+  },
+  {
+    id: "international",
+    label: "International Markets",
+    badge: "Partner-Coordinated Reach",
+    headline: "Global Trade Destinations",
+    description:
+      "Cross-border shipments extending across Europe, Asia, and wider international markets are coordinated on a requirement-by-requirement basis through external logistics partners.",
+    highlights: [
+      "Multi-modal freight forwarding",
+      "Cross-trade shipment coordination",
+      "Single-point stakeholder updates",
+    ],
+    imageTransform: "scale(1.02) translate3d(0%, 0%, 0)",
+    focusLabel: "Focus: Global Partner Network (Illustrative)",
+  },
+];
 
 export function GlobalSection() {
-  const [selectedHub, setSelectedHub] = useState<GlobeHub>(GLOBE_HUBS[0]);
+  const [activeId, setActiveId] = useState<MarketFocus["id"]>("uae");
+  const activeMarket =
+    MARKET_FOCUSES.find((m) => m.id === activeId) ?? MARKET_FOCUSES[0];
 
   return (
     <section
       id="global-connectivity"
-      className="relative border-t border-[#17334A]/60 bg-[#091827] py-24 sm:py-32"
+      className="relative overflow-x-clip border-t border-[#17334A]/60 bg-[#091827] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          {/* Narrative & Market Controls */}
-          <div className="space-y-8 lg:col-span-5">
+        {/* 40 / 60 Asymmetric Split Screen */}
+        <div className="grid gap-12 lg:grid-cols-10 lg:items-start">
+          {/* Left Pane (40%): Quiet Value + Interactive Market Tabs */}
+          <div className="space-y-8 lg:col-span-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C7A66B]">
                 Global Connectivity
@@ -39,70 +86,68 @@ export function GlobalSection() {
               <h2 className="mt-4 font-heading text-3xl font-semibold tracking-tight text-[#F4F5F6] sm:text-4xl">
                 A WORLD OF CONNECTIONS.
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#8793A0]">
+              <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[#8793A0]">
                 Connecting businesses to international shipping and logistics
-                solutions through coordinated partner networks, with a strategic
-                focus on UAE, India, and international markets.
+                solutions through coordinated partner networks across UAE,
+                India, and global commercial markets.
               </p>
             </div>
 
-            {/* Interactive Hub Selector */}
-            <div className="space-y-3">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#F4F5F6]/70">
-                Select a Market Node
-              </p>
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                {GLOBE_HUBS.map((hub) => {
-                  const isSelected = selectedHub.id === hub.id;
-                  return (
-                    <button
-                      key={hub.id}
-                      type="button"
-                      onClick={() => setSelectedHub(hub)}
-                      className={`rounded-sm border px-3 py-2.5 text-left transition-colors ${
-                        isSelected
-                          ? "border-[#C7A66B] bg-[#17334A]/80 text-[#F4F5F6]"
-                          : "border-[#17334A] bg-[#0b1f31] text-[#8793A0] hover:border-[#C7A66B]/50 hover:text-[#F4F5F6]"
-                      }`}
-                    >
-                      <span className="block text-sm font-medium">
-                        {hub.name}
-                      </span>
-                      <span className="mt-0.5 block text-[11px] uppercase tracking-wider text-[#C7A66B]">
-                        {hub.category === "priority"
-                          ? "Priority Market"
-                          : "Illustrative"}
-                      </span>
-                    </button>
-                  );
-                })}
+            {/* Interactive Market Focus Tabs */}
+            <div
+              role="tablist"
+              aria-label="Market Focus Regions"
+              className="flex flex-col gap-2.5"
+            >
+              {MARKET_FOCUSES.map((market) => {
+                const isSelected = market.id === activeMarket.id;
+                return (
+                  <button
+                    key={market.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveId(market.id)}
+                    className={`flex items-center justify-between rounded-sm border px-4 py-3.5 text-left transition-colors ${
+                      isSelected
+                        ? "border-[#C7A66B] bg-[#17334A]/75 text-[#F4F5F6]"
+                        : "border-[#17334A] bg-[#0b1f31] text-[#8793A0] hover:border-[#C7A66B]/50 hover:text-[#F4F5F6]"
+                    }`}
+                  >
+                    <span className="font-heading text-sm font-semibold">
+                      {market.label}
+                    </span>
+                    <span className="text-[11px] font-medium uppercase tracking-wider text-[#C7A66B]">
+                      {market.id === "international" ? "Partner Reach" : "Priority"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Active Market Detail */}
+            <div className="rounded-sm border border-[#C7A66B]/25 bg-[#17334A]/30 p-6">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#C7A66B]">
+                <Compass className="h-3.5 w-3.5" />
+                <span>{activeMarket.badge}</span>
               </div>
+              <h3 className="mt-3 font-heading text-lg font-semibold text-[#F4F5F6]">
+                {activeMarket.headline}
+              </h3>
+              <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-[#8793A0]">
+                {activeMarket.description}
+              </p>
+              <ul className="mt-4 space-y-2 border-t border-[#17334A] pt-4 text-xs text-[#F4F5F6]/85">
+                {activeMarket.highlights.map((item) => (
+                  <li key={item} className="flex items-center gap-2.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C7A66B]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            {/* Selected Hub Detail Card */}
-            <div className="rounded-sm border border-[#C7A66B]/25 bg-[#17334A]/35 p-5">
-              <div className="flex items-center justify-between">
-                <span className="font-heading text-lg font-medium text-[#F4F5F6]">
-                  {selectedHub.name}
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-[#C7A66B]">
-                  <Compass className="h-3.5 w-3.5" />
-                  {selectedHub.category === "priority"
-                    ? "Priority Market"
-                    : "Illustrative Hub"}
-                </span>
-              </div>
-              <p className="mt-1 text-sm text-[#8793A0]">
-                {selectedHub.country}
-              </p>
-              <p className="mt-3 text-xs leading-relaxed text-[#F4F5F6]/75">
-                {selectedHub.category === "priority"
-                  ? "Core focus market for coordinated sea, air, and customs logistics solutions."
-                  : "Illustrative international destination reachable through external partner coordination."}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
               <Link
                 href="/global-network"
                 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#C7A66B] transition-colors hover:text-[#d9be8d]"
@@ -110,17 +155,36 @@ export function GlobalSection() {
                 Explore Global Network
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
-              <span className="text-[11px] text-[#8793A0]">
-                * Arcs shown are illustrative partner trade visuals.
-              </span>
+              <p className="text-[11px] text-[#8793A0]">
+                * Corridor arcs shown are illustrative visuals only.
+              </p>
             </div>
           </div>
 
-          {/* 3D Interactive Globe */}
-          <div className="relative h-[380px] w-full rounded-2xl border border-[#17334A] bg-gradient-to-b from-[#0d2136]/80 to-[#091827] sm:h-[480px] lg:col-span-7 lg:h-[540px]">
-            <GlobeCanvas onSelectHub={setSelectedHub} />
-            <div className="pointer-events-none absolute bottom-4 right-4 rounded-sm bg-[#091827]/80 px-3 py-1.5 text-[11px] text-[#8793A0] backdrop-blur-sm">
-              Drag to rotate &bull; Scroll to zoom
+          {/* Right Pane (60%): Sticky Orbital Night-Earth Visual */}
+          <div className="lg:sticky lg:top-28 lg:col-span-6">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-[#C7A66B]/25 bg-[#07131f]">
+              <div
+                className="absolute inset-0 transition-transform duration-700 ease-out will-change-transform"
+                style={{ transform: activeMarket.imageTransform }}
+              >
+                <Image
+                  src="/images/globe-horizon.jpg"
+                  alt="Illuminated night-Earth view highlighting UAE, India, and illustrative international trade corridors"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  className="object-cover object-center"
+                />
+              </div>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091827]/85 via-transparent to-[#091827]/20" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-2 p-5">
+                <span className="rounded-sm border border-[#C7A66B]/30 bg-[#091827]/85 px-3 py-1.5 text-xs font-medium text-[#C7A66B] backdrop-blur-sm">
+                  {activeMarket.focusLabel}
+                </span>
+                <span className="text-[11px] text-[#F4F5F6]/70">
+                  Partner-Coordinated Network
+                </span>
+              </div>
             </div>
           </div>
         </div>

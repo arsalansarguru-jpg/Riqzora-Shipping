@@ -1,95 +1,95 @@
-"use client";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PROCESS_STAGES } from "@/lib/data/brand";
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
-
-gsap.registerPlugin(ScrollTrigger);
+const MILESTONE_STAGES = [
+  {
+    step: "01",
+    title: "Requirement Evaluation",
+    description:
+      "We review your cargo specifications, origin, destination, Incoterms, and target schedule to define the coordination scope.",
+  },
+  {
+    step: "02",
+    title: "Vetted Partner Matching",
+    description:
+      "Riqzora aligns suitable external ocean carriers, air freight forwarders, customs brokers, or warehousing partners for your shipment.",
+  },
+  {
+    step: "03",
+    title: "Coordinated Execution",
+    description:
+      "The selected logistics partner executes cargo handling, vessel or airlift movement, and regulatory clearance under agreed terms.",
+  },
+  {
+    step: "04",
+    title: "Proactive Delivery Updates",
+    description:
+      "Riqzora maintains clear single-point communication and shares milestone updates through to final destination handoff.",
+  },
+] as const;
 
 export function ProcessSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.from(".process-stage", {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 75%",
-          once: true,
-        },
-        y: 20,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.14,
-        ease: "power2.out",
-        clearProps: "transform",
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
   return (
     <section
-      ref={sectionRef}
       id="how-riqzora-works"
-      className="relative overflow-hidden border-t border-[#17334A]/60 bg-[#091827] py-24 sm:py-32"
+      className="relative overflow-x-clip border-t border-[#C7A66B]/25 bg-[#091827] py-24 sm:py-32"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-15"
-        style={{ backgroundImage: "url('/images/ocean-horizon.jpg')" }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#091827] via-[#091827]/75 to-[#091827]"
-      />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C7A66B]">
-            How Riqzora Works
-          </p>
-          <h2 className="mt-4 font-heading text-3xl font-semibold tracking-tight text-[#F4F5F6] sm:text-4xl">
-            COORDINATED LOGISTICS.
-            <br />
-            CONNECTED POSSIBILITIES.
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#8793A0]">
-            We coordinate shipping and logistics solutions through vetted
-            external partners—providing a single, dependable point of
-            coordination from initial requirement through final delivery.
-          </p>
-        </div>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* 40 / 60 Asymmetric Split Screen */}
+        <div className="grid gap-12 lg:grid-cols-10 lg:items-start">
+          {/* Left Pane (40%): Bold Stacked Display Heading + Enquiry-Based CTA */}
+          <div className="lg:sticky lg:top-28 lg:col-span-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C7A66B]">
+              Partner-Coordinated Execution
+            </p>
+            <h2 className="mt-4 font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-[#F4F5F6] sm:text-4xl lg:text-5xl">
+              CLARITY
+              <br />
+              AT EVERY
+              <br />
+              <span className="text-[#C7A66B]">MILESTONE</span>
+            </h2>
+            <p className="mt-6 max-w-[52ch] text-base leading-relaxed text-[#8793A0]">
+              Riqzora Shipping coordinates cargo movements through established
+              external shipping and logistics partners—giving your team a
+              single, accountable point of contact from intake to delivery
+              without claiming owned fleets or proprietary tracking platforms.
+            </p>
 
-        <div className="relative mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {/* Connecting gold line on desktop */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-7 right-12 left-12 hidden h-px bg-gradient-to-r from-[#C7A66B]/10 via-[#C7A66B]/50 to-[#C7A66B]/10 lg:block"
-          />
-
-          {PROCESS_STAGES.map((stage) => (
-            <div
-              key={stage.step}
-              className="process-stage relative rounded-sm border border-[#17334A] bg-[#0d2033]/70 p-6"
-            >
-              <div className="flex items-center justify-between">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-sm border border-[#C7A66B]/40 bg-[#091827] font-heading text-sm font-semibold text-[#C7A66B]">
-                  {stage.step}
-                </span>
-              </div>
-              <h3 className="mt-6 font-heading text-lg font-semibold text-[#F4F5F6]">
-                {stage.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#8793A0]">
-                {stage.description}
-              </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-sm bg-[#C7A66B] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#091827] transition-colors hover:bg-[#d9be8d]"
+              >
+                Request Shipment Update
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
-          ))}
+          </div>
+
+          {/* Right Pane (60%): Vertical Architectural Milestone Panels */}
+          <div className="space-y-4 lg:col-span-6">
+            {MILESTONE_STAGES.map((stage) => (
+              <article
+                key={stage.step}
+                className="rounded-sm border border-[#C7A66B]/25 bg-[#17334A]/30 p-7 transition-colors hover:border-[#C7A66B]/55 sm:p-8"
+              >
+                <div className="flex items-start gap-5">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-[#C7A66B]/40 bg-[#091827] font-heading text-xs font-semibold tracking-wider text-[#C7A66B]">
+                    {stage.step}
+                  </span>
+                  <div>
+                    <h3 className="font-heading text-xl font-semibold text-[#F4F5F6]">
+                      {stage.title}
+                    </h3>
+                    <p className="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-[#8793A0]">
+                      {stage.description}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

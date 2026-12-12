@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/request-a-quote",
     "/privacy-policy",
+    "/terms-and-conditions",
   ];
 
   const serviceRoutes = SERVICES.map((s) => `/${s.slug}`);
