@@ -33,6 +33,7 @@ export function HeroSection() {
 
   return (
     <section
+      id="hero"
       aria-label="Riqzora Shipping Hero"
       className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#091827] pt-24 lg:pt-12"
     >
@@ -54,19 +55,23 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Balanced Radial & Vertical Midnight Navy Scrim for Centered Typography */}
+      {/* Mid-Plane Atmospheric Vignette + Champagne Gold & Ocean Sheen */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#091827]/55"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_25%,rgba(199,166,107,0.09)_0%,rgba(23,51,74,0.35)_45%,rgba(9,24,39,0.75)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#091827]/80 via-[#091827]/45 to-[#091827]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#091827]/75 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#091827] to-transparent"
       />
 
       {/* Centered Floating Glass Editorial Container */}
       <div className="relative z-10 mx-auto w-full max-w-4xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="glass-surface-elevated rounded-3xl p-8 text-center lg:p-12">
+        <div className="glass-surface-elevated rounded-3xl p-8 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_28px_70px_rgba(2,8,16,0.65)] lg:p-12">
           <p className="glass-pill-interactive inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#C7A66B]">
             Dubai, United Arab Emirates &bull; International Trade
           </p>

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { SERVICES } from "@/lib/data/services";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { DepthStage } from "@/components/motion/DepthStage";
 
 const SERVICE_PREVIEW_IMAGES: Record<string, string> = {
   "sea-freight": "/images/hero-vessel.jpg",
@@ -26,9 +27,12 @@ export function ServicesSection() {
   const activeService = SERVICES[activeIndex] ?? SERVICES[0];
 
   return (
-    <section
+    <DepthStage
       id="services"
-      className="relative overflow-x-clip border-t border-[#C7A66B]/20 bg-[#0b1c2d] py-24 sm:py-32"
+      imageSrc="/images/port-environment.jpg"
+      imageAlt="Deep-water container port terminal backdrop"
+      imageOpacity={0.16}
+      className="py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -52,7 +56,7 @@ export function ServicesSection() {
         {/* 45 / 55 Asymmetric Split Screen */}
         <div className="mt-14 grid gap-10 lg:grid-cols-[45fr_55fr] lg:items-start">
           {/* Left Pane (45%): Interactive Index of All 9 Services */}
-          <div className="glass-surface-base space-y-2 rounded-3xl p-4 sm:p-5">
+          <div className="depth-front-panel glass-surface-base space-y-2 rounded-3xl p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_28px_70px_rgba(2,8,16,0.65)] sm:p-5">
             {SERVICES.map((service, idx) => {
               const isActive = idx === activeIndex;
               const num = String(idx + 1).padStart(2, "0");
@@ -126,7 +130,7 @@ export function ServicesSection() {
           </div>
 
           {/* Right Pane (55%): Sticky Full-Bleed Photorealistic Stage */}
-          <div className="lg:sticky lg:top-8">
+          <div className="depth-front-panel lg:sticky lg:top-8">
             <div className="relative min-h-[480px] w-full overflow-hidden rounded-3xl border border-white/15 bg-[#091827] shadow-[0_24px_60px_rgba(3,10,18,0.65)] sm:min-h-[560px]">
               {/* Cross-Fading Service Photography */}
               {SERVICES.map((service, idx) => {
@@ -198,6 +202,6 @@ export function ServicesSection() {
           </div>
         </div>
       </div>
-    </section>
+    </DepthStage>
   );
 }

@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/navigation/Navbar";
 import { EdgeQuoteTab } from "@/components/navigation/EdgeQuoteTab";
+import { MeridianScrollSpine } from "@/components/motion/MeridianScrollSpine";
 import { Footer } from "@/components/footer/Footer";
 import { SmoothScrollProvider } from "@/components/ui/SmoothScrollProvider";
 import { HeroSection } from "@/components/hero/HeroSection";
@@ -22,6 +23,7 @@ export default function HomePage() {
       />
       <Navbar />
       <EdgeQuoteTab />
+      <MeridianScrollSpine />
       <main id="main-content" className="flex-1">
         <HeroSection />
         <ServicesSection />

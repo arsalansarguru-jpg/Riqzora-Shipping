@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { DepthStage } from "@/components/motion/DepthStage";
 
 const MILESTONE_STAGES = [
   {
@@ -30,15 +31,18 @@ const MILESTONE_STAGES = [
 
 export function ProcessSection() {
   return (
-    <section
+    <DepthStage
       id="how-riqzora-works"
-      className="relative overflow-x-clip border-t border-[#C7A66B]/25 bg-[#091827] py-24 sm:py-32"
+      imageSrc="/images/ocean-horizon.jpg"
+      imageAlt="Twilight ocean horizon backdrop"
+      imageOpacity={0.18}
+      className="py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* 40 / 60 Asymmetric Split Screen */}
         <div className="grid gap-12 lg:grid-cols-10 lg:items-start">
           {/* Left Pane (40%): Bold Stacked Display Heading + Enquiry-Based CTA */}
-          <div className="glass-surface-base rounded-3xl p-7 sm:p-9 lg:sticky lg:top-8 lg:col-span-4">
+          <div className="depth-front-panel glass-surface-base rounded-3xl p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_28px_70px_rgba(2,8,16,0.65)] sm:p-9 lg:sticky lg:top-8 lg:col-span-4">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C7A66B]">
               Partner-Coordinated Execution
             </p>
@@ -68,7 +72,7 @@ export function ProcessSection() {
           </div>
 
           {/* Right Pane (60%): Vertical Architectural Milestone Panels */}
-          <div className="space-y-4 lg:col-span-6">
+          <div className="depth-front-panel space-y-4 lg:col-span-6">
             {MILESTONE_STAGES.map((stage) => (
               <article
                 key={stage.step}
@@ -92,6 +96,6 @@ export function ProcessSection() {
           </div>
         </div>
       </div>
-    </section>
+    </DepthStage>
   );
 }

@@ -1,27 +1,19 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Globe, Mail, MapPin } from "lucide-react";
 import { BRAND } from "@/lib/data/brand";
+import { DepthStage } from "@/components/motion/DepthStage";
 
 export function ContactCtaSection() {
   return (
-    <section
+    <DepthStage
       id="contact-conversion"
-      className="border-t border-[#17334A]/60 bg-[#091827] py-24 sm:py-32"
+      imageSrc="/images/ocean-horizon.jpg"
+      imageAlt="Calm twilight ocean horizon"
+      imageOpacity={0.25}
+      className="py-24 sm:py-32"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="glass-surface-elevated relative overflow-hidden rounded-3xl p-8 text-center sm:p-14">
-          <Image
-            src="/images/ocean-horizon.jpg"
-            alt="Calm twilight ocean horizon"
-            fill
-            sizes="(max-width: 1024px) 100vw, 1024px"
-            className="object-cover opacity-25"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#091827]/85 via-[#091827]/75 to-[#091827]/95"
-          />
+        <div className="depth-front-panel glass-surface-elevated relative overflow-hidden rounded-3xl p-8 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_28px_70px_rgba(2,8,16,0.65)] sm:p-14">
 
           <div className="relative z-10">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C7A66B]">
@@ -78,6 +70,6 @@ export function ContactCtaSection() {
           </div>
         </div>
       </div>
-    </section>
+    </DepthStage>
   );
 }

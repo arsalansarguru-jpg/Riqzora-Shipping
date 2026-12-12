@@ -5,15 +5,19 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { INDUSTRIES } from "@/lib/data/industries";
+import { DepthStage } from "@/components/motion/DepthStage";
 
 export function IndustriesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeIndustry = INDUSTRIES[activeIndex] ?? INDUSTRIES[0];
 
   return (
-    <section
+    <DepthStage
       id="industries"
-      className="relative overflow-x-clip border-t border-[#17334A]/60 bg-[#0b1c2d] py-24 sm:py-32"
+      imageSrc="/images/project-cargo.jpg"
+      imageAlt="Heavy-lift industrial project cargo backdrop"
+      imageOpacity={0.16}
+      className="py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -37,7 +41,7 @@ export function IndustriesSection() {
         {/* 45 / 55 Asymmetric Split Screen (Value+Selection first on mobile) */}
         <div className="mt-14 grid gap-10 lg:grid-cols-[45fr_55fr] lg:items-start">
           {/* Left Pane (45%): Industry Selector & Focus Details */}
-          <div className="glass-surface-base space-y-2.5 rounded-3xl p-4 sm:p-5">
+          <div className="depth-front-panel glass-surface-base space-y-2.5 rounded-3xl p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_28px_70px_rgba(2,8,16,0.65)] sm:p-5">
             {INDUSTRIES.map((item, idx) => {
               const isSelected = idx === activeIndex;
               return (
@@ -88,7 +92,7 @@ export function IndustriesSection() {
           </div>
 
           {/* Right Pane (55%): Sticky High-Resolution Industry Visual */}
-          <div className="lg:sticky lg:top-8">
+          <div className="depth-front-panel lg:sticky lg:top-8">
             <div className="glass-surface-elevated rounded-3xl p-2">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#091827] lg:aspect-[16/12]">
               {INDUSTRIES.map((item, idx) => (
@@ -129,6 +133,6 @@ export function IndustriesSection() {
           </div>
         </div>
       </div>
-    </section>
+    </DepthStage>
   );
 }

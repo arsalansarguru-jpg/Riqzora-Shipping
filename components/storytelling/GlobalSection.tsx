@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, Compass } from "lucide-react";
+import { DepthStage } from "@/components/motion/DepthStage";
 
 interface MarketFocus {
   id: "uae" | "india" | "international";
@@ -70,15 +71,18 @@ export function GlobalSection() {
     MARKET_FOCUSES.find((m) => m.id === activeId) ?? MARKET_FOCUSES[0];
 
   return (
-    <section
+    <DepthStage
       id="global-connectivity"
-      className="relative overflow-x-clip border-t border-[#17334A]/60 bg-[#091827] py-24 sm:py-32"
+      imageSrc="/images/globe-network.jpg"
+      imageAlt="Global trade network backdrop"
+      imageOpacity={0.16}
+      className="py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* 40 / 60 Asymmetric Split Screen */}
         <div className="grid gap-12 lg:grid-cols-10 lg:items-start">
           {/* Left Pane (40%): Quiet Value + Interactive Market Tabs */}
-          <div className="glass-surface-base space-y-7 rounded-3xl p-6 sm:p-8 lg:col-span-4">
+          <div className="depth-front-panel glass-surface-base space-y-7 rounded-3xl p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_28px_70px_rgba(2,8,16,0.65)] sm:p-8 lg:col-span-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C7A66B]">
                 Global Connectivity
@@ -159,7 +163,7 @@ export function GlobalSection() {
           </div>
 
           {/* Right Pane (60%): Sticky Orbital Night-Earth Visual */}
-          <div className="lg:sticky lg:top-8 lg:col-span-6">
+          <div className="depth-front-panel lg:sticky lg:top-8 lg:col-span-6">
             <div className="glass-surface-elevated rounded-3xl p-2">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#07131f]">
               <div
@@ -188,6 +192,6 @@ export function GlobalSection() {
           </div>
         </div>
       </div>
-    </section>
+    </DepthStage>
   );
 }
