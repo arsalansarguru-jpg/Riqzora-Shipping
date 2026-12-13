@@ -27,7 +27,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Sea Freight",
     shortTitle: "Sea Freight",
     summary:
-      "Coordinated ocean cargo solutions connecting major maritime trade corridors across UAE, India, and global ports.",
+      "Coordinated ocean cargo services connecting major maritime trade corridors across UAE, India, and global ports.",
     intro:
       "Ocean transportation coordinated through established maritime carrier and NVOCC partners.",
     description:
@@ -94,7 +94,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     capabilities: [
       "Priority and standard air cargo coordination",
-      "Consolidated air freight solutions",
+      "Consolidated air freight services",
       "Airport-to-airport and door-to-door partner handoff",
       "Air waybill and customs pre-alert coordination",
     ],
@@ -131,7 +131,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Ship Chartering",
     shortTitle: "Ship Chartering",
     summary:
-      "Coordinated vessel chartering solutions for bulk, breakbulk, and specialized maritime cargo requirements.",
+      "Coordinated vessel chartering services for bulk, breakbulk, and specialized maritime cargo requirements.",
     intro:
       "Bespoke vessel chartering coordination through maritime brokerage and owner partners.",
     description:

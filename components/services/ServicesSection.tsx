@@ -41,7 +41,7 @@ export function ServicesSection() {
               Multimodal Capabilities
             </p>
             <h2 className="mt-4 font-heading text-3xl font-semibold tracking-tight text-[#F4F5F6] sm:text-4xl">
-              NINE COORDINATED SHIPPING &amp; LOGISTICS SOLUTIONS.
+              NINE COORDINATED SHIPPING &amp; LOGISTICS SERVICES.
             </h2>
           </div>
           <Link
@@ -131,7 +131,7 @@ export function ServicesSection() {
 
           {/* Right Pane (55%): Sticky Full-Bleed Photorealistic Stage */}
           <div className="depth-front-panel lg:sticky lg:top-8">
-            <div className="relative min-h-[480px] w-full overflow-hidden rounded-3xl border border-white/15 bg-[#091827] shadow-[0_24px_60px_rgba(3,10,18,0.65)] sm:min-h-[560px]">
+            <div className="relative min-h-[360px] w-full overflow-hidden rounded-3xl border border-white/15 bg-[#091827] shadow-[0_24px_60px_rgba(3,10,18,0.65)] sm:min-h-[520px]">
               {/* Cross-Fading Service Photography */}
               {SERVICES.map((service, idx) => {
                 const isCurrent = idx === activeIndex;
@@ -142,7 +142,7 @@ export function ServicesSection() {
                   <Image
                     key={service.slug}
                     src={imgSrc}
-                    alt={`${service.title} — Riqzora Shipping`}
+                    alt={`${service.title} at Riqzora Shipping`}
                     fill
                     sizes="(max-width: 1024px) 100vw, 55vw"
                     className={`object-cover transition-all duration-500 ease-out ${

@@ -20,9 +20,9 @@ export default function ServicesPage() {
       <Navbar />
       <main id="main-content" className="flex-1 bg-[#091827]">
         <PageHeader
-          eyebrow="Coordinated Logistics Solutions"
+          eyebrow="Coordinated Logistics Services"
           title="Our Nine Core Services"
-          description="Structured shipping and logistics solutions coordinated through established external carriers, forwarders, customs brokers, and warehouse partners."
+          description="Structured shipping and logistics services coordinated through established external carriers, forwarders, customs brokers, and warehouse partners."
           image="/images/port-environment.jpg"
         />
 

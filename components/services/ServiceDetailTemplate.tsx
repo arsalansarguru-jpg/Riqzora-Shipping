@@ -16,7 +16,7 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
       <Navbar />
       <main id="main-content" className="flex-1 bg-[#091827]">
         <PageHeader
-          eyebrow="Riqzora Logistics Solutions"
+          eyebrow="Riqzora Logistics Services"
           title={service.title}
           description={service.intro}
           image={service.image}

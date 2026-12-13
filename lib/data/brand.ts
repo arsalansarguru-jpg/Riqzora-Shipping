@@ -3,7 +3,7 @@ export const BRAND = {
   shortName: "RIQZORA",
   descriptor: "SHIPPING & LOGISTICS",
   tagline: "MOVING TRADE. CONNECTING MARKETS.",
-  concept: "RIQZORA — BEYOND BOUNDARIES",
+  concept: "RIQZORA: BEYOND BOUNDARIES",
   location: "Dubai, United Arab Emirates",
   email: "info@riqzorashipping.com",
   domain: "https://www.riqzorashipping.com",

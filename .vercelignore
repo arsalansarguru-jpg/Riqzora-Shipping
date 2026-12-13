@@ -1,0 +1,6 @@
+SKILL.md
+references/
+Logo/
+.env*
+node_modules/
+.next/

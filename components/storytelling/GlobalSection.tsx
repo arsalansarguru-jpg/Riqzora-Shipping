@@ -92,7 +92,7 @@ export function GlobalSection() {
               </h2>
               <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[#8793A0]">
                 Connecting businesses to international shipping and logistics
-                solutions through coordinated partner networks across UAE,
+                services through coordinated partner networks across UAE,
                 India, and global commercial markets.
               </p>
             </div>
@@ -101,7 +101,7 @@ export function GlobalSection() {
             <div
               role="tablist"
               aria-label="Market Focus Regions"
-              className="flex flex-col gap-2.5"
+              className="no-scrollbar flex snap-x gap-2.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0"
             >
               {MARKET_FOCUSES.map((market) => {
                 const isSelected = market.id === activeMarket.id;
@@ -113,7 +113,7 @@ export function GlobalSection() {
                     aria-selected={isSelected}
                     data-active={isSelected}
                     onClick={() => setActiveId(market.id)}
-                    className="glass-pill-interactive flex items-center justify-between rounded-2xl px-4 py-3.5 text-left text-[#F4F5F6]"
+                    className="glass-pill-interactive flex shrink-0 snap-start items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left text-[#F4F5F6] lg:w-full lg:py-3.5"
                   >
                     <span className="font-heading text-sm font-semibold">
                       {market.label}
@@ -165,7 +165,7 @@ export function GlobalSection() {
           {/* Right Pane (60%): Sticky Orbital Night-Earth Visual */}
           <div className="depth-front-panel lg:sticky lg:top-8 lg:col-span-6">
             <div className="glass-surface-elevated rounded-3xl p-2">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#07131f]">
+              <div className="relative aspect-[16/10] min-h-[260px] w-full overflow-hidden rounded-2xl bg-[#07131f]">
               <div
                 className="absolute inset-0 transition-transform duration-700 ease-out will-change-transform"
                 style={{ transform: activeMarket.imageTransform }}

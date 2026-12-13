@@ -94,7 +94,7 @@ export function IndustriesSection() {
           {/* Right Pane (55%): Sticky High-Resolution Industry Visual */}
           <div className="depth-front-panel lg:sticky lg:top-8">
             <div className="glass-surface-elevated rounded-3xl p-2">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#091827] lg:aspect-[16/12]">
+              <div className="relative aspect-[16/10] min-h-[260px] w-full overflow-hidden rounded-2xl bg-[#091827] lg:aspect-[16/12]">
               {INDUSTRIES.map((item, idx) => (
                 <Image
                   key={item.id}

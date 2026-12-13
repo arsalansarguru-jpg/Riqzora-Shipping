@@ -41,4 +41,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# skill reference files (keep out of deploy)
+SKILL.md
+references/
+
 .vercel

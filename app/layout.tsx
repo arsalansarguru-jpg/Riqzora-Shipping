@@ -86,7 +86,7 @@ export default function RootLayout({
       lang="en"
       className={`${sora.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#091827] text-[#F4F5F6] selection:bg-[#C7A66B] selection:text-[#091827] lg:pl-[var(--sidebar-offset,96px)] transition-[padding] duration-300 ease-out">
+      <body className="min-h-full flex flex-col bg-[#091827] text-[#F4F5F6] selection:bg-[#C7A66B] selection:text-[#091827] pl-0 lg:pl-[var(--sidebar-offset,96px)] transition-[padding] duration-300 ease-out">
         <CompassGimbalPreloader />
         <a
           href="#main-content"

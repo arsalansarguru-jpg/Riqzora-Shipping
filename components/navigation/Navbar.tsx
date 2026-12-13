@@ -46,7 +46,7 @@ const PRIMARY_ITEMS = [
   },
   {
     label: "Services",
-    subtitle: "9 coordinated solutions",
+    subtitle: "9 coordinated services",
     href: "/services",
     icon: Layers,
   },
@@ -135,14 +135,21 @@ export function Navbar() {
     }
   };
 
-  // Close mobile drawer on Escape
+  // Close mobile drawer on Escape & lock scroll while open
   useEffect(() => {
-    if (!mobileOpen) return;
+    if (!mobileOpen) {
+      document.body.style.overflow = "";
+      return;
+    }
+    document.body.style.overflow = "hidden";
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileOpen(false);
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
   }, [mobileOpen]);
 
   const isRouteActive = (href: string) =>
@@ -197,7 +204,7 @@ export function Navbar() {
             ) : (
               <Image
                 src="/brand/riqzora-primary.png"
-                alt="Riqzora Shipping & Logistics — Moving Trade. Connecting Markets."
+                alt="Riqzora Shipping & Logistics. Moving Trade. Connecting Markets."
                 width={190}
                 height={56}
                 priority
@@ -391,12 +398,12 @@ export function Navbar() {
           />
         </Link>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <Link
             href="/request-a-quote"
-            className="rounded-xl bg-[#C7A66B] px-3.5 py-2 font-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-[#091827]"
+            className="whitespace-nowrap rounded-xl bg-[#C7A66B] px-3 py-2 font-heading text-[10px] font-semibold uppercase tracking-[0.12em] text-[#091827] sm:px-3.5 sm:text-[11px]"
           >
-            Quote
+            Request a Quote
           </Link>
           <button
             type="button"
@@ -404,7 +411,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-glass-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-[#F4F5F6]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-[#F4F5F6]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -418,8 +425,26 @@ export function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation Drawer"
-          className="fixed inset-0 z-40 overflow-y-auto bg-[#091827]/92 px-5 pt-24 pb-10 backdrop-blur-2xl lg:hidden"
+          className="fixed inset-0 z-[90] overflow-y-auto bg-[#091827]/95 px-5 pt-5 pb-12 backdrop-blur-2xl lg:hidden"
         >
+          <div className="mx-auto mb-6 flex max-w-md items-center justify-between border-b border-white/10 pb-4">
+            <Image
+              src="/brand/riqzora-primary.png"
+              alt="Riqzora Shipping & Logistics"
+              width={160}
+              height={48}
+              className="h-9 w-auto object-contain"
+            />
+            <button
+              type="button"
+              onClick={() => setMobileOpen(false)}
+              aria-label="Close navigation menu"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-[#F4F5F6]"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
           <nav aria-label="Mobile Navigation" className="mx-auto max-w-md space-y-6">
             <div className="space-y-1.5">
               <p className="px-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8793A0]">
@@ -428,6 +453,8 @@ export function Navbar() {
               {PRIMARY_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const active = isRouteActive(item.href);
+                const displayLabel =
+                  item.label === "Contact" ? "Contact Us" : item.label;
                 return (
                   <Link
                     key={item.href}
@@ -440,7 +467,7 @@ export function Navbar() {
                     }`}
                   >
                     <Icon className="h-4 w-4 text-[#C7A66B]" />
-                    <span>{item.label}</span>
+                    <span>{displayLabel}</span>
                   </Link>
                 );
               })}
@@ -499,6 +526,12 @@ export function Navbar() {
                   Terms &amp; Conditions
                 </Link>
               </div>
+              <a
+                href={`mailto:${BRAND.email}`}
+                className="block text-center text-xs text-[#C7A66B] hover:underline"
+              >
+                {BRAND.email}
+              </a>
             </div>
           </nav>
         </div>

@@ -80,7 +80,7 @@ export function DepthStage({
     <section
       ref={sectionRef}
       id={id}
-      className={`relative overflow-x-clip bg-[#091827] ${className}`}
+      className={`relative min-h-[420px] overflow-x-clip bg-[#091827] ${className}`}
     >
       {/* LAYER 1: Back Plane (115% Tall Parallax Photography) */}
       <div

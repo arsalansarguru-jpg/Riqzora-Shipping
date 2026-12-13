@@ -13,7 +13,7 @@ export const INDUSTRIES: IndustryItem[] = [
     title: "Importers & Exporters",
     subtitle: "Cross-Border Commercial Trade",
     description:
-      "Coordinated sea, air, and customs solutions helping importers and exporters maintain predictable cross-border supply chains.",
+      "Coordinated sea, air, and customs services helping importers and exporters maintain predictable cross-border supply chains.",
     focusAreas: [
       "FCL & LCL ocean bookings",
       "Customs documentation alignment",
@@ -91,7 +91,7 @@ export const INDUSTRIES: IndustryItem[] = [
     title: "Freight & Shipping Partners",
     subtitle: "Collaborative Logistics Ecosystem",
     description:
-      "Co-operation with carriers, NVOCCs, customs brokers, and regional logistics operators to deliver seamless client outcomes.",
+      "Co-operation with carriers, NVOCCs, customs brokers, and regional logistics operators to deliver reliable client outcomes.",
     focusAreas: [
       "Agent-to-agent coordination",
       "Destination clearance handoffs",

@@ -19,7 +19,7 @@ const MARKET_TIERS = [
     badge: "Headquarters & Priority Market",
     region: "Dubai & United Arab Emirates",
     description:
-      "Anchored in Dubai, Riqzora coordinates commercial sea, air, container, and customs logistics solutions supporting UAE importers, exporters, and regional trade.",
+      "Anchored in Dubai, Riqzora coordinates commercial sea, air, container, and customs logistics services supporting UAE importers, exporters, and regional trade.",
   },
   {
     badge: "Priority Market",

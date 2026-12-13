@@ -19,27 +19,47 @@ const WAYPOINTS = [
 export function MeridianScrollSpine() {
   const spineRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
+  const mobileProgressRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (reducedMotion || !progressRef.current) return;
+    if (reducedMotion) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        progressRef.current,
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#main-content",
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 0.5,
-          },
-        }
-      );
+      if (progressRef.current) {
+        gsap.fromTo(
+          progressRef.current,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#main-content",
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.5,
+            },
+          }
+        );
+      }
+
+      if (mobileProgressRef.current) {
+        gsap.fromTo(
+          mobileProgressRef.current,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#main-content",
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.5,
+            },
+          }
+        );
+      }
 
       WAYPOINTS.forEach((wp, idx) => {
         const target = document.getElementById(wp.id);
@@ -59,11 +79,24 @@ export function MeridianScrollSpine() {
   }, [reducedMotion]);
 
   return (
-    <div
-      ref={spineRef}
-      aria-hidden="true"
-      className="pointer-events-none fixed top-14 bottom-14 left-[104px] z-20 hidden flex-col items-center justify-between lg:flex"
-    >
+    <>
+      {/* Mobile Horizontal Golden Meridian Progress Bar (< lg) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed top-[82px] right-6 left-6 z-40 h-[2px] overflow-hidden rounded-full bg-white/10 lg:hidden"
+      >
+        <div
+          ref={mobileProgressRef}
+          className="h-full w-full origin-left scale-x-0 bg-[#C7A66B] will-change-transform"
+        />
+      </div>
+
+      {/* Desktop Vertical Golden Meridian Spine (lg+) */}
+      <div
+        ref={spineRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed top-14 bottom-14 left-[104px] z-20 hidden flex-col items-center justify-between lg:flex"
+      >
       {/* Thin Vertical Track */}
       <div className="absolute inset-y-2 left-1/2 w-[1px] -translate-x-1/2 bg-white/[0.07]">
         {/* Champagne Gold Progress Line */}
@@ -101,6 +134,7 @@ export function MeridianScrollSpine() {
           </div>
         );
       })}
-    </div>
+      </div>
+    </>
   );
 }

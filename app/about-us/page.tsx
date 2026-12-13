@@ -9,7 +9,7 @@ import { BRAND, PROCESS_STAGES } from "@/lib/data/brand";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Riqzora Shipping is a Dubai-based shipping and logistics solutions company facilitating international cargo movements through coordinated partner networks.",
+    "Riqzora Shipping is a Dubai-based shipping and logistics company facilitating international cargo movements through coordinated partner networks.",
   alternates: { canonical: "/about-us" },
 };
 
@@ -22,7 +22,7 @@ const VALUES = [
   {
     icon: Compass,
     title: "Clarity & Transparency",
-    text: "We communicate clearly about routing, documentation, and partner responsibilities—never overstating infrastructure or fabricating metrics.",
+    text: "We communicate clearly about routing, documentation, and partner responsibilities, never overstating infrastructure or fabricating metrics.",
   },
   {
     icon: ShieldCheck,
@@ -44,7 +44,7 @@ export default function AboutUsPage() {
         <PageHeader
           eyebrow="About Riqzora Shipping"
           title="Simplifying International Logistics Coordination."
-          description="Riqzora Shipping is a Dubai-based shipping and logistics solutions company supporting businesses engaged in international trade."
+          description="Riqzora Shipping is a Dubai-based shipping and logistics company supporting businesses engaged in international trade."
           image="/images/hero-fallback.jpg"
         />
 
@@ -57,15 +57,15 @@ export default function AboutUsPage() {
                 </h2>
                 <p className="text-base leading-relaxed text-[#8793A0]">
                   Riqzora Shipping is a Dubai-based shipping and logistics
-                  solutions company supporting businesses engaged in
-                  international trade. Through coordination with shipping and
-                  logistics partners, we facilitate access to a range of cargo
-                  transportation and related logistics services.
+                  company supporting businesses engaged in international trade.
+                  Through coordination with shipping and logistics partners, we
+                  facilitate access to a range of cargo transportation and
+                  related logistics services.
                 </p>
                 <p className="text-base leading-relaxed text-[#8793A0]">
                   Our focus is to simplify logistics coordination and help
                   businesses navigate their shipping requirements across
-                  international markets—connecting importers, exporters,
+                  international markets, connecting importers, exporters,
                   manufacturers, and trading companies with suitable partner
                   capabilities.
                 </p>

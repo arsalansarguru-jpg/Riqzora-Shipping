@@ -22,7 +22,7 @@ export default function IndustriesPage() {
         <PageHeader
           eyebrow="Client Segments"
           title="Industries We Support"
-          description="Coordinated maritime, air, customs, and inland logistics solutions designed for commercial trade and industrial supply chains."
+          description="Coordinated maritime, air, customs, and inland logistics services designed for commercial trade and industrial supply chains."
           image="/images/project-cargo.jpg"
         />
 

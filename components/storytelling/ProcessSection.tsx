@@ -55,7 +55,7 @@ export function ProcessSection() {
             </h2>
             <p className="mt-6 max-w-[52ch] text-base leading-relaxed text-[#8793A0]">
               Riqzora Shipping coordinates cargo movements through established
-              external shipping and logistics partners—giving your team a
+              external shipping and logistics partners, giving your team a
               single, accountable point of contact from intake to delivery
               without claiming owned fleets or proprietary tracking platforms.
             </p>

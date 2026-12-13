@@ -73,7 +73,7 @@ export function Footer() {
           {/* Services */}
           <div>
             <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.18em] text-[#C7A66B]">
-              Logistics Solutions
+              Logistics Services
             </h3>
             <ul className="mt-5 grid grid-cols-1 gap-2.5 text-sm text-[#F4F5F6]/80">
               {SERVICES.map((service) => (
